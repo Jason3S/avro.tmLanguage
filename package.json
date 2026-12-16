@@ -1,7 +1,6 @@
 {
   "name": "avro.tmlanguage",
   "version": "1.2.0",
-  "private": true,
   "description": "Avro IDL TextMate Language Definition",
   "scripts": {
     "test": "node --test \"test/**/*.test.mts\"",
@@ -22,6 +21,10 @@
     "url": "https://github.com/Jason3S/avro.tmLanguage/issues"
   },
   "homepage": "https://github.com/Jason3S/avro.tmLanguage#readme",
+  "files": [
+    "avro.tmLanguage.json",
+    "avro-avsc-json-schema.json"
+  ],
   "engines": {
     "node": ">=22.18.0"
   },
