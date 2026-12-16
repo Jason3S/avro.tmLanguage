@@ -32,6 +32,7 @@
     }
   },
   "devDependencies": {
+    "@streetsidesoftware/test-each": "^1.2.0",
     "@types/node": "^24.19.5",
     "typescript": "^7.0.2",
     "vscode-oniguruma": "^2.0.1",
