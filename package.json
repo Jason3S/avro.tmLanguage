@@ -1,8 +1,13 @@
 {
   "name": "avro.tmlanguage",
   "version": "1.2.0",
+  "private": true,
   "description": "Avro IDL TextMate Language Definition",
-  "scripts": {},
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mts\"",
+    "test:update": "node --test --test-update-snapshots \"test/**/*.test.mts\"",
+    "typecheck": "tsc"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Jason3S/avro.tmLanguage.git"
@@ -17,8 +22,13 @@
     "url": "https://github.com/Jason3S/avro.tmLanguage/issues"
   },
   "homepage": "https://github.com/Jason3S/avro.tmLanguage#readme",
-  "files": [
-    "avro.tmLanguage.json",
-    "avro-avsc-json-schema.json"
-  ]
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.0.2",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.4.1"
+  }
 }

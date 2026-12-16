@@ -1,0 +1,121 @@
+>/**
+#^^ comment.block.avro punctuation.definition.comment.avro
+#  ^ comment.block.avro
+> * Licensed to the Apache Software Foundation (ASF) under one
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> * or more contributor license agreements.  See the NOTICE file
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> * distributed with this work for additional information
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> * regarding copyright ownership.  The ASF licenses this file
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> * to you under the Apache License, Version 2.0 (the
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> * "License"); you may not use this file except in compliance
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> * with the License.  You may obtain a copy of the License at
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> *
+#^^ comment.block.avro
+> *     http://www.apache.org/licenses/LICENSE-2.0
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> *
+#^^ comment.block.avro
+> * Unless required by applicable law or agreed to in writing, software
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> * distributed under the License is distributed on an "AS IS" BASIS,
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> * See the License for the specific language governing permissions and
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> * limitations under the License.
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> */
+#^ comment.block.avro
+# ^^ comment.block.avro punctuation.definition.comment.avro
+>
+>@version("1.0.5")
+#^^^^^^^^ meta.decorator meta.decorator.name.avro entity.name.tag.avro
+#        ^ meta.decorator
+#         ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#          ^^^^^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#               ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                ^ meta.decorator
+>@namespace("org.apache.avro.ipc.specific")
+#^^^^^^^^^^ meta.decorator meta.decorator.name.avro keyword.control.avro
+#          ^ meta.decorator
+#           ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                        ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                         ^ meta.decorator
+>protocol Contexts {
+#^^^^^^^^ keyword.struct.avro
+#         ^^^^^^^^ entity.name.type.avro
+>  record HomePage {
+#  ^^^^^^ keyword.struct.record.avro
+#         ^^^^^^^^ entity.name.type.avro
+>  }
+#^^ meta.record.avro
+>  
+>  record ProductPage {
+#  ^^^^^^ keyword.struct.record.avro
+#         ^^^^^^^^^^^ entity.name.type.avro
+>    string product;
+#^^^^ meta.record.avro
+#    ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#          ^ meta.record.avro meta.field meta.field.base.avro
+#           ^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                  ^ meta.record.avro meta.field
+>  }
+#^^ meta.record.avro
+>
+>  record CartPage {
+#  ^^^^^^ keyword.struct.record.avro
+#         ^^^^^^^^ entity.name.type.avro
+>    array<string> productsInCart;
+#^^^^ meta.record.avro
+#    ^^^^^ meta.record.avro meta.field meta.field.base.avro storage.type.collection.avro
+#         ^ meta.record.avro meta.field meta.field.base.avro
+#          ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro support.type.primitive.avro
+#                ^ meta.record.avro meta.field meta.field.base.avro
+#                 ^ meta.record.avro meta.field meta.field.base.avro
+#                  ^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                ^ meta.record.avro meta.field
+>  }
+#^^ meta.record.avro
+>
+>  record UnknownPage {
+#  ^^^^^^ keyword.struct.record.avro
+#         ^^^^^^^^^^^ entity.name.type.avro
+>  }
+#^^ meta.record.avro
+>
+>  record PageView {
+#  ^^^^^^ keyword.struct.record.avro
+#         ^^^^^^^^ entity.name.type.avro
+>    long datetime;
+#^^^^ meta.record.avro
+#    ^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#        ^ meta.record.avro meta.field meta.field.base.avro
+#         ^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                 ^ meta.record.avro meta.field
+>    union {UnknownPage, HomePage, ProductPage, CartPage} pageContext;
+#^^^^ meta.record.avro
+#    ^^^^^ meta.record.avro meta.field meta.field.base.avro keyword.struct.union.avro
+#         ^^ meta.record.avro meta.field meta.field.base.avro
+#           ^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro entity.name.type
+#                      ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                        ^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro entity.name.type
+#                                ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                                  ^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro entity.name.type
+#                                             ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                                               ^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro entity.name.type
+#                                                       ^ meta.record.avro meta.field meta.field.base.avro
+#                                                        ^ meta.record.avro meta.field meta.field.base.avro
+#                                                         ^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                                                    ^ meta.record.avro meta.field
+>  }
+#^^ meta.record.avro
+>
+>} 

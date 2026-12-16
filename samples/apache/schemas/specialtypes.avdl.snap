@@ -1,0 +1,391 @@
+>/**
+#^^ comment.block.avro punctuation.definition.comment.avro
+#  ^ comment.block.avro
+> * Licensed to the Apache Software Foundation (ASF) under one
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> * or more contributor license agreements.  See the NOTICE file
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> * distributed with this work for additional information
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> * regarding copyright ownership.  The ASF licenses this file
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> * to you under the Apache License, Version 2.0 (the
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> * "License"); you may not use this file except in compliance
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> * with the License.  You may obtain a copy of the License at
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> *
+#^^ comment.block.avro
+> *     http://www.apache.org/licenses/LICENSE-2.0
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> *
+#^^ comment.block.avro
+> * Unless required by applicable law or agreed to in writing, software
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> * distributed under the License is distributed on an "AS IS" BASIS,
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> * See the License for the specific language governing permissions and
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> * limitations under the License.
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> */
+#^ comment.block.avro
+# ^^ comment.block.avro punctuation.definition.comment.avro
+>
+>/** NOTE: This structure is intended to contain names that are likely to cause collisions with the generated code. */
+#^^ comment.block.avro punctuation.definition.comment.avro
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+#                                                                                                                   ^^ comment.block.avro punctuation.definition.comment.avro
+>
+>@namespace("org.apache.avro.test.specialtypes")
+#^^^^^^^^^^ meta.decorator meta.decorator.name.avro keyword.control.avro
+#          ^ meta.decorator
+#           ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                             ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                              ^ meta.decorator
+>protocol LetsBreakIt {
+#^^^^^^^^ keyword.struct.avro
+#         ^^^^^^^^^^^ entity.name.type.avro
+>
+>    enum Enum {
+#    ^^^^ keyword.struct.enum.avro
+#         ^^^^ entity.name.type.avro
+>        builder,
+#^^^^^^^^ meta.enum.declaration.avro
+#        ^^^^^^^ meta.enum.declaration.avro variable.other.enummember.avro
+#               ^ meta.enum.declaration.avro
+>        Builder,
+#^^^^^^^^ meta.enum.declaration.avro
+#        ^^^^^^^ meta.enum.declaration.avro variable.other.enummember.avro
+#               ^ meta.enum.declaration.avro
+>        builderBuider,
+#^^^^^^^^ meta.enum.declaration.avro
+#        ^^^^^^^^^^^^^ meta.enum.declaration.avro variable.other.enummember.avro
+#                     ^ meta.enum.declaration.avro
+>        value,
+#^^^^^^^^ meta.enum.declaration.avro
+#        ^^^^^ meta.enum.declaration.avro variable.other.enummember.avro
+#             ^ meta.enum.declaration.avro
+>        this
+#^^^^^^^^ meta.enum.declaration.avro
+#        ^^^^ meta.enum.declaration.avro variable.other.enummember.avro
+>    }
+#^^^^ meta.enum.declaration.avro
+>
+>    record One {
+#    ^^^^^^ keyword.struct.record.avro
+#           ^^^ entity.name.type.avro
+>        Enum    this;
+#^^^^^^^^ meta.record.avro
+#        ^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#            ^^^^ meta.record.avro meta.field meta.field.user.avro
+#                ^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                    ^ meta.record.avro meta.field
+>    }
+#^^^^ meta.record.avro
+>
+>    record Two {
+#    ^^^^^^ keyword.struct.record.avro
+#           ^^^ entity.name.type.avro
+>        union { null, string } this = null;
+#^^^^^^^^ meta.record.avro
+#        ^^^^^ meta.record.avro meta.field meta.field.base.avro keyword.struct.union.avro
+#             ^^ meta.record.avro meta.field meta.field.base.avro
+#               ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#                    ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                      ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#                            ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                             ^ meta.record.avro meta.field meta.field.base.avro
+#                              ^ meta.record.avro meta.field meta.field.base.avro
+#                               ^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                   ^ meta.record.avro meta.field meta.field.base.avro
+#                                    ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                     ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                      ^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.language.avro
+#                                          ^ meta.record.avro meta.field
+>        string                 String;
+#^^^^^^^^ meta.record.avro
+#        ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#              ^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro
+#                               ^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                     ^ meta.record.avro meta.field
+>    }
+#^^^^ meta.record.avro
+>
+>    record Variables {
+#    ^^^^^^ keyword.struct.record.avro
+#           ^^^^^^^^^ entity.name.type.avro
+>        One       this;
+#^^^^^^^^ meta.record.avro
+#        ^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#           ^^^^^^^ meta.record.avro meta.field meta.field.user.avro
+#                  ^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                      ^ meta.record.avro meta.field
+>
+>        One       Boolean;
+#^^^^^^^^ meta.record.avro
+#        ^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#           ^^^^^^^ meta.record.avro meta.field meta.field.user.avro
+#                  ^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                         ^ meta.record.avro meta.field
+>        One       Integer;
+#^^^^^^^^ meta.record.avro
+#        ^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#           ^^^^^^^ meta.record.avro meta.field meta.field.user.avro
+#                  ^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                         ^ meta.record.avro meta.field
+>        One       Long;
+#^^^^^^^^ meta.record.avro
+#        ^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#           ^^^^^^^ meta.record.avro meta.field meta.field.user.avro
+#                  ^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                      ^ meta.record.avro meta.field
+>        One       Float;
+#^^^^^^^^ meta.record.avro
+#        ^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#           ^^^^^^^ meta.record.avro meta.field meta.field.user.avro
+#                  ^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                       ^ meta.record.avro meta.field
+>        One       String;
+#^^^^^^^^ meta.record.avro
+#        ^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#           ^^^^^^^ meta.record.avro meta.field meta.field.user.avro
+#                  ^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                        ^ meta.record.avro meta.field
+>    }
+#^^^^ meta.record.avro
+>
+>    enum Boolean {
+#    ^^^^ keyword.struct.enum.avro
+#         ^^^^^^^ entity.name.type.avro
+>        Yes,
+#^^^^^^^^ meta.enum.declaration.avro
+#        ^^^ meta.enum.declaration.avro variable.other.enummember.avro
+#           ^ meta.enum.declaration.avro
+>        No
+#^^^^^^^^ meta.enum.declaration.avro
+#        ^^ meta.enum.declaration.avro variable.other.enummember.avro
+>    }
+#^^^^ meta.enum.declaration.avro
+>
+>    record String {
+#    ^^^^^^ keyword.struct.record.avro
+#           ^^^^^^ entity.name.type.avro
+>        string value;
+#^^^^^^^^ meta.record.avro
+#        ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#              ^ meta.record.avro meta.field meta.field.base.avro
+#               ^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                    ^ meta.record.avro meta.field
+>    }
+#^^^^ meta.record.avro
+>
+>    record builder {
+#    ^^^^^^ keyword.struct.record.avro
+#           ^^^^^^^ entity.name.type.avro
+>        One      this;
+#^^^^^^^^ meta.record.avro
+#        ^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#           ^^^^^^ meta.record.avro meta.field meta.field.user.avro
+#                 ^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                     ^ meta.record.avro meta.field
+>        Two      builder;
+#^^^^^^^^ meta.record.avro
+#        ^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#           ^^^^^^ meta.record.avro meta.field meta.field.user.avro
+#                 ^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                        ^ meta.record.avro meta.field
+>    }
+#^^^^ meta.record.avro
+>
+>    record builderBuilder {
+#    ^^^^^^ keyword.struct.record.avro
+#           ^^^^^^^^^^^^^^ entity.name.type.avro
+>        One      this;
+#^^^^^^^^ meta.record.avro
+#        ^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#           ^^^^^^ meta.record.avro meta.field meta.field.user.avro
+#                 ^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                     ^ meta.record.avro meta.field
+>        Two      that;
+#^^^^^^^^ meta.record.avro
+#        ^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#           ^^^^^^ meta.record.avro meta.field meta.field.user.avro
+#                 ^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                     ^ meta.record.avro meta.field
+>    }
+#^^^^ meta.record.avro
+>
+>    record Builder {
+#    ^^^^^^ keyword.struct.record.avro
+#           ^^^^^^^ entity.name.type.avro
+>        One      this;
+#^^^^^^^^ meta.record.avro
+#        ^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#           ^^^^^^ meta.record.avro meta.field meta.field.user.avro
+#                 ^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                     ^ meta.record.avro meta.field
+>        Two      that;
+#^^^^^^^^ meta.record.avro
+#        ^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#           ^^^^^^ meta.record.avro meta.field meta.field.user.avro
+#                 ^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                     ^ meta.record.avro meta.field
+>    }
+#^^^^ meta.record.avro
+>
+>    record value {
+#    ^^^^^^ keyword.struct.record.avro
+#           ^^^^^ entity.name.type.avro
+>        One      this;
+#^^^^^^^^ meta.record.avro
+#        ^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#           ^^^^^^ meta.record.avro meta.field meta.field.user.avro
+#                 ^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                     ^ meta.record.avro meta.field
+>        Two      that;
+#^^^^^^^^ meta.record.avro
+#        ^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#           ^^^^^^ meta.record.avro meta.field meta.field.user.avro
+#                 ^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                     ^ meta.record.avro meta.field
+>    }
+#^^^^ meta.record.avro
+>
+>    record Types {
+#    ^^^^^^ keyword.struct.record.avro
+#           ^^^^^ entity.name.type.avro
+>      Boolean one;
+#^^^^^^ meta.record.avro
+#      ^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#             ^ meta.record.avro meta.field meta.field.user.avro
+#              ^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                 ^ meta.record.avro meta.field
+>      builder two;
+#^^^^^^ meta.record.avro
+#      ^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#             ^ meta.record.avro meta.field meta.field.user.avro
+#              ^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                 ^ meta.record.avro meta.field
+>      Builder three;
+#^^^^^^ meta.record.avro
+#      ^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#             ^ meta.record.avro meta.field meta.field.user.avro
+#              ^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                   ^ meta.record.avro meta.field
+>      builderBuilder four;
+#^^^^^^ meta.record.avro
+#      ^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#                    ^ meta.record.avro meta.field meta.field.user.avro
+#                     ^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                         ^ meta.record.avro meta.field
+>      String five;
+#^^^^^^ meta.record.avro
+#      ^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#            ^ meta.record.avro meta.field meta.field.user.avro
+#             ^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                 ^ meta.record.avro meta.field
+>      value six;
+#^^^^^^ meta.record.avro
+#      ^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#           ^ meta.record.avro meta.field meta.field.user.avro
+#            ^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#               ^ meta.record.avro meta.field
+>    }
+#^^^^ meta.record.avro
+>
+>    record Names {
+#    ^^^^^^ keyword.struct.record.avro
+#           ^^^^^ entity.name.type.avro
+>      string Boolean;
+#^^^^^^ meta.record.avro
+#      ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#            ^ meta.record.avro meta.field meta.field.base.avro
+#             ^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                    ^ meta.record.avro meta.field
+>      string builder;
+#^^^^^^ meta.record.avro
+#      ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#            ^ meta.record.avro meta.field meta.field.base.avro
+#             ^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                    ^ meta.record.avro meta.field
+>      string Builder;
+#^^^^^^ meta.record.avro
+#      ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#            ^ meta.record.avro meta.field meta.field.base.avro
+#             ^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                    ^ meta.record.avro meta.field
+>      string builderBuilder;
+#^^^^^^ meta.record.avro
+#      ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#            ^ meta.record.avro meta.field meta.field.base.avro
+#             ^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                           ^ meta.record.avro meta.field
+>      string String;
+#^^^^^^ meta.record.avro
+#      ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#            ^ meta.record.avro meta.field meta.field.base.avro
+#             ^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                   ^ meta.record.avro meta.field
+>      string value;
+#^^^^^^ meta.record.avro
+#      ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#            ^ meta.record.avro meta.field meta.field.base.avro
+#             ^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                  ^ meta.record.avro meta.field
+>    }
+#^^^^ meta.record.avro
+>
+>    record TopLevelDomainNames {
+#    ^^^^^^ keyword.struct.record.avro
+#           ^^^^^^^^^^^^^^^^^^^ entity.name.type.avro
+>      string org;
+#^^^^^^ meta.record.avro
+#      ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#            ^ meta.record.avro meta.field meta.field.base.avro
+#             ^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                ^ meta.record.avro meta.field
+>      string avro;
+#^^^^^^ meta.record.avro
+#      ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#            ^ meta.record.avro meta.field meta.field.base.avro
+#             ^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                 ^ meta.record.avro meta.field
+>      string com;
+#^^^^^^ meta.record.avro
+#      ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#            ^ meta.record.avro meta.field meta.field.base.avro
+#             ^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                ^ meta.record.avro meta.field
+>      string net;
+#^^^^^^ meta.record.avro
+#      ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#            ^ meta.record.avro meta.field meta.field.base.avro
+#             ^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                ^ meta.record.avro meta.field
+>      string nl;
+#^^^^^^ meta.record.avro
+#      ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#            ^ meta.record.avro meta.field meta.field.base.avro
+#             ^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#               ^ meta.record.avro meta.field
+>    }
+#^^^^ meta.record.avro
+>
+>    record Exception {
+#    ^^^^^^ keyword.struct.record.avro
+#           ^^^^^^^^^ entity.name.type.avro
+>      string whatever;
+#^^^^^^ meta.record.avro
+#      ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#            ^ meta.record.avro meta.field meta.field.base.avro
+#             ^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                     ^ meta.record.avro meta.field
+>    }
+#^^^^ meta.record.avro
+>}
