@@ -2,11 +2,11 @@ version: '0.2'
 language: en
 useGitignore: true
 dictionaryDefinitions:
-  - name: avro-terms
+  - name: avro
     path: ./.cspell/avro.txt
     addWords: true
 dictionaries:
-  - avro-terms
+  - avro
 ignorePaths:
   - .gitignore
   - CHANGELOG.md

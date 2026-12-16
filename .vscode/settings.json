@@ -7,12 +7,6 @@
             "url": "./avro-avsc-json-schema.json"
         }
     ],
-    "cSpell.words": [
-        "AVSC",
-        "struct",
-        "oneway",
-        "enummember"
-    ],
     "editor.formatOnSave": false,
     "prettier.requireConfig": true
 }
