@@ -5,7 +5,7 @@
   "scripts": {
     "test": "node --test \"test/**/*.test.mts\"",
     "test:update": "node --test --test-update-snapshots \"test/**/*.test.mts\"",
-    "typecheck": "tsc"
+    "typecheck": "tsc -p test"
   },
   "repository": {
     "type": "git",
@@ -25,8 +25,11 @@
     "avro.tmLanguage.json",
     "avro-avsc-json-schema.json"
   ],
-  "engines": {
-    "node": ">=22.18.0"
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=22.18.0"
+    }
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
