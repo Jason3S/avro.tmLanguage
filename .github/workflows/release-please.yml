@@ -1,0 +1,32 @@
+name: '🚀 Release Please'
+
+# Keeps a release PR open with the next version and the changelog.
+# Merging that PR creates the version tag and its GitHub Release. Nothing is published to npm.
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+# Run one at a time. Canceling a run in progress can leave a release half done.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    if: github.repository_owner == 'Jason3S'
+    runs-on: ubuntu-latest
+    steps:
+      # The config files are in `.github/` because GitHub Linguist reads the `.json` files
+      # in the root of this repo as grammars.
+      - uses: googleapis/release-please-action@v5
+        with:
+          config-file: .github/release-please-config.json
+          manifest-file: .github/.release-please-manifest.json
