@@ -1,12 +1,14 @@
 // Nothing in this file is specific to one repository, so that other grammar repositories can use it unchanged.
 // The file `grammars.json` names this repository's grammar for each sample file extension.
 
+// cspell:ignore onig
+
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
-import { describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
+import { describeFor, test, testFor } from '@streetsidesoftware/test-each';
 import oniguruma from 'vscode-oniguruma';
 import type { IGrammar, IToken } from 'vscode-textmate';
 import textmate from 'vscode-textmate';
@@ -19,24 +21,22 @@ const samples = readdirSync(samplesDir, { recursive: true, encoding: 'utf8' }).s
 
 await oniguruma.loadWASM(readFileSync(fileURLToPath(import.meta.resolve('vscode-oniguruma/release/onig.wasm'))));
 
-for (const [extension, grammarFile] of Object.entries(grammarFiles)) {
-    describe(grammarFile, async () => {
-        const grammar = await loadGrammar(join(root, grammarFile));
-        const grammarSamples = samples.filter((sample) => extname(sample) === extension);
+const grammars = Object.entries(grammarFiles).map(([extension, grammarFile]) => ({ extension, grammarFile }));
 
-        test('has samples', () => {
-            assert.notEqual(grammarSamples.length, 0);
-        });
+describeFor(grammars)('$grammarFile', async ({ extension, grammarFile }) => {
+    const grammar = await loadGrammar(join(root, grammarFile));
+    const grammarSamples = samples.filter((sample) => extname(sample) === extension);
 
-        for (const sample of grammarSamples) {
-            test(sample, (t) => {
-                const samplePath = join(samplesDir, sample);
-                const annotated = annotateScopes(grammar, readFileSync(samplePath, 'utf8'));
-                t.assert.fileSnapshot(annotated, `${samplePath}.snap`, { serializers: [String] });
-            });
-        }
+    test('has samples', () => {
+        assert.notEqual(grammarSamples.length, 0);
     });
-}
+
+    testFor(grammarSamples)('$0', (sample, t) => {
+        const samplePath = join(samplesDir, sample);
+        const annotated = annotateScopes(grammar, readFileSync(samplePath, 'utf8'));
+        t.assert.fileSnapshot(annotated, `${samplePath}.snap`, { serializers: [String] });
+    });
+});
 
 async function loadGrammar(path: string): Promise<IGrammar> {
     const rawGrammar = textmate.parseRawGrammar(readFileSync(path, 'utf8'), path);
