@@ -14,3 +14,11 @@ enummember
 
 # Syntax highlighter that uses TextMate grammars
 shiki
+
+# Names and words in the samples
+Avrodoc
+jobid
+LINESTRING
+livemode
+myuuid
+unioned
