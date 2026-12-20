@@ -226,7 +226,7 @@ void fireAndForget(string message) oneway;
 int request(
   int count, // number requested
   int bar = 0
-) throws BadRequet, Kaboom;
+) throws BadRequest, Kaboom;
 
 void `error`() throws Kaboom;
 

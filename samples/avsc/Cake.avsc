@@ -218,7 +218,7 @@
     {
       "default": 0,
       "type": "int",
-      "name": "weeekend"
+      "name": "weekend"
     },
     {
       "type": {
