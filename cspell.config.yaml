@@ -12,4 +12,6 @@ ignorePaths:
   - CHANGELOG.md
   - package-lock.json
   - '*.caret'
-  - 'samples/**/*.{avdl,avpr,avsc}' # Test data with made-up words
+  - 'samples/apache/**/*.{avdl,avpr,avsc}' # Copied from Apache Avro
+  - samples/avsc/HistoryItem.avsc # Random names
+  - samples/avsc/PciEvent.avsc # Random names
