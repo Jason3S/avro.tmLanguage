@@ -694,14 +694,14 @@ grammar: source.avro
 ^   int bar = 0
 #            ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
 #             ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro constant.numeric.avro
-> ) throws BadRequet, Kaboom;
+> ) throws BadRequest, Kaboom;
 # ^ meta.function
 #   ^^^^^^ meta.throws keyword.control.avro
 #         ^ meta.throws
-^ ) throws BadRequet, Kaboom;
-#          ^^^^^^^^^ meta.throws entity.name.type.avro
-#                   ^^ meta.throws
-#                     ^^^^^^ meta.throws entity.name.type.avro
+^ ) throws BadRequest, Kaboom;
+#          ^^^^^^^^^^ meta.throws entity.name.type.avro
+#                    ^^ meta.throws
+#                      ^^^^^^ meta.throws entity.name.type.avro
 >
 > void `error`() throws Kaboom;
 # ^^^^ support.type.primitive.avro
