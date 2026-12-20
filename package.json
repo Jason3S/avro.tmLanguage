@@ -5,7 +5,9 @@
   "scripts": {
     "test": "node --test \"test/**/*.test.mts\"",
     "test:update": "node --test --test-update-snapshots \"test/**/*.test.mts\"",
-    "typecheck": "tsc -p test"
+    "typecheck": "tsc -p test",
+    "test:caret": "tmlanguage-to-caret avro.tmLanguage.json \"samples/**/*.avdl\" --check",
+    "test:caret:update": "tmlanguage-to-caret avro.tmLanguage.json \"samples/**/*.avdl\" --write"
   },
   "repository": {
     "type": "git",
@@ -32,6 +34,7 @@
     }
   },
   "devDependencies": {
+    "@streetsidesoftware/tmlanguage-to-caret": "^1.1.0",
     "@types/node": "^24.19.5",
     "typescript": "^7.0.2",
     "vscode-oniguruma": "^2.0.1",

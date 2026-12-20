@@ -1,0 +1,131 @@
+---
+source: stringables.avdl
+grammar: source.avro
+---
+> /**
+# ^^ comment.block.avro punctuation.definition.comment.avro
+#   ^ comment.block.avro
+>  * Licensed to the Apache Software Foundation (ASF) under one
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  * or more contributor license agreements.  See the NOTICE file
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  * distributed with this work for additional information
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  * regarding copyright ownership.  The ASF licenses this file
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  * to you under the Apache License, Version 2.0 (the
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  * "License"); you may not use this file except in compliance
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  * with the License.  You may obtain a copy of the License at
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  *
+# ^^ comment.block.avro
+>  *     http://www.apache.org/licenses/LICENSE-2.0
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  *
+# ^^ comment.block.avro
+>  * Unless required by applicable law or agreed to in writing, software
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  * distributed under the License is distributed on an "AS IS" BASIS,
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  * See the License for the specific language governing permissions and
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  * limitations under the License.
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  */
+# ^ comment.block.avro
+#  ^^ comment.block.avro punctuation.definition.comment.avro
+>
+> /**
+# ^^ comment.block.avro punctuation.definition.comment.avro
+#   ^ comment.block.avro
+>  * A test case to exercise the stringable feature on @java-class, @java-key-class and
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  * @java-element-class
+# ^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  */
+# ^ comment.block.avro
+#  ^^ comment.block.avro punctuation.definition.comment.avro
+> @namespace("test")
+# ^^^^^^^^^^ meta.decorator meta.decorator.name.avro keyword.control.avro
+#           ^ meta.decorator
+#            ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+^ @namespace("test")
+#             ^^^^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                 ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                  ^ meta.decorator
+> protocol AnnotatedStringableTypes {
+# ^^^^^^^^ keyword.struct.avro
+#          ^^^^^^^^^^^^^^^^^^^^^^^^ entity.name.type.avro
+>
+>   record StringablesRecord {
+#   ^^^^^^ keyword.struct.record.avro
+#          ^^^^^^^^^^^^^^^^^ entity.name.type.avro
+>     /** Each field exercises one of the java-class, key-class or element-class. */
+# ^^^^ meta.record.avro
+#     ^^ meta.record.avro comment.block.avro punctuation.definition.comment.avro
+#       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.record.avro comment.block.avro
+^     /** Each field exercises one of the java-class, key-class or element-class. */
+#                                                                                 ^^ meta.record.avro comment.block.avro punctuation.definition.comment.avro
+>     @java-class("java.math.BigDecimal") string value;
+# ^^^^ meta.record.avro
+#     ^^^^^^^^^^^ meta.record.avro meta.field meta.decorator meta.decorator.name.avro entity.name.tag.avro
+#                ^ meta.record.avro meta.field meta.decorator
+^     @java-class("java.math.BigDecimal") string value;
+#                 ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#                  ^^^^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                      ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+^     @java-class("java.math.BigDecimal") string value;
+#                                       ^ meta.record.avro meta.field meta.decorator
+#                                        ^ meta.record.avro meta.field
+#                                         ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+^     @java-class("java.math.BigDecimal") string value;
+#                                               ^ meta.record.avro meta.field meta.field.base.avro
+#                                                ^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                                     ^ meta.record.avro meta.field
+>     @java-key-class("java.math.BigInteger") map<string> mapWithBigIntKeys;
+# ^^^^ meta.record.avro
+#     ^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.decorator meta.decorator.name.avro entity.name.tag.avro
+#                    ^ meta.record.avro meta.field meta.decorator
+^     @java-key-class("java.math.BigInteger") map<string> mapWithBigIntKeys;
+#                     ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#                      ^^^^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                          ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+^     @java-key-class("java.math.BigInteger") map<string> mapWithBigIntKeys;
+#                                           ^ meta.record.avro meta.field meta.decorator
+#                                            ^ meta.record.avro meta.field
+#                                             ^^^ meta.record.avro meta.field meta.field.base.avro storage.type.collection.avro
+^     @java-key-class("java.math.BigInteger") map<string> mapWithBigIntKeys;
+#                                                ^ meta.record.avro meta.field meta.field.base.avro
+#                                                 ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro support.type.primitive.avro
+#                                                       ^ meta.record.avro meta.field meta.field.base.avro
+^     @java-key-class("java.math.BigInteger") map<string> mapWithBigIntKeys;
+#                                                        ^ meta.record.avro meta.field meta.field.base.avro
+#                                                         ^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                                                          ^ meta.record.avro meta.field
+>     map<@java-class("java.math.BigDecimal") string> mapWithBigDecimalElements;
+# ^^^^ meta.record.avro
+#     ^^^ meta.record.avro meta.field meta.field.base.avro storage.type.collection.avro
+#        ^ meta.record.avro meta.field meta.field.base.avro
+^     map<@java-class("java.math.BigDecimal") string> mapWithBigDecimalElements;
+#         ^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro meta.decorator meta.decorator.name.avro entity.name.tag.avro
+#                    ^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro meta.decorator
+#                     ^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^     map<@java-class("java.math.BigDecimal") string> mapWithBigDecimalElements;
+#                      ^^^^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                          ^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                           ^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro meta.decorator
+^     map<@java-class("java.math.BigDecimal") string> mapWithBigDecimalElements;
+#                                            ^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro
+#                                             ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro support.type.primitive.avro
+#                                                   ^ meta.record.avro meta.field meta.field.base.avro
+^     map<@java-class("java.math.BigDecimal") string> mapWithBigDecimalElements;
+#                                                    ^ meta.record.avro meta.field meta.field.base.avro
+#                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                                                              ^ meta.record.avro meta.field
+>   }
+# ^^ meta.record.avro
+> }
