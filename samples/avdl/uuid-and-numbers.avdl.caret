@@ -108,6 +108,20 @@ grammar: source.avro
 #                        ^^ meta.record.avro comment.line.double-slash.avro punctuation.definition.comment.avro
 ^     uuid.Key userType; // a type in the namespace uuid
 #                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.record.avro comment.line.double-slash.avro
+>     uuid-x userType; // a name can contain a dash
+# ^^^^ meta.record.avro
+#     ^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#         ^ meta.record.avro meta.field meta.field.user.avro
+^     uuid-x userType; // a name can contain a dash
+#          ^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#           ^ meta.record.avro meta.field meta.field.user.avro
+#            ^^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+^     uuid-x userType; // a name can contain a dash
+#                    ^ meta.record.avro meta.field
+#                     ^ meta.record.avro
+#                      ^^ meta.record.avro comment.line.double-slash.avro punctuation.definition.comment.avro
+^     uuid-x userType; // a name can contain a dash
+#                        ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.record.avro comment.line.double-slash.avro
 >   }
 # ^^ meta.record.avro
 >
