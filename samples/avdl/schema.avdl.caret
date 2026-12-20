@@ -1,0 +1,33 @@
+---
+source: schema.avdl
+grammar: source.avro
+---
+> // A file can define a schema without a protocol.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> namespace org.`foo`.bar;
+# ^^^^^^^^^ keyword.avro
+#           ^^^^^^^^^^^^^ entity.name.type.namespace.avro
+> schema array<org.foo.Key>;
+# ^^^^^^ keyword.avro
+#        ^^^^^ storage.type.collection.avro
+#              ^^^^^^^^^^^ meta.type.collection.avro entity.name.type
+>
+> record Key {
+# ^^^^^^ keyword.struct.record.avro
+#        ^^^ entity.name.type.avro
+>   schema namespace;
+# ^^ meta.record.avro
+#   ^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#         ^ meta.record.avro meta.field meta.field.user.avro
+^   schema namespace;
+#          ^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                   ^ meta.record.avro meta.field
+>   namespace schema;
+# ^^ meta.record.avro
+#   ^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#            ^ meta.record.avro meta.field meta.field.user.avro
+^   namespace schema;
+#             ^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                   ^ meta.record.avro meta.field
+> }

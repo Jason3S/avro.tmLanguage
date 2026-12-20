@@ -1,0 +1,8 @@
+// A file can define a schema without a protocol.
+namespace org.`foo`.bar;
+schema array<org.foo.Key>;
+
+record Key {
+  schema namespace;
+  namespace schema;
+}

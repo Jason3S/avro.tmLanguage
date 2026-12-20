@@ -1,0 +1,34 @@
+@foo.bar("x")
+protocol `error` {
+  @avro.java.`string`("String")
+  record `record` {
+    @foo.bar("x") long a;
+    @avro.java.`string`("String") string b;
+    @`order`("x") int @order("ignore") c;
+    @order.by("x") int @namespace-x("y") d;
+  }
+  record foo-bar { int a; }
+  record org.foo.R { int a; }
+  error `map` { int a; }
+  error org.foo.E { int a; }
+  enum `enum` { A, B } = A;
+  enum org.foo.Shape { A, B }
+  fixed org.foo.MD5(0x10);
+  fixed `fixed`(16);
+
+  record Sizes {
+    decimal(0x9, 2) a;
+    fixed b(0x10);
+  }
+
+  // A return type in capitals is a type.
+  MD5 hash(MD5 a);
+  MD5? hash();
+  MD5.Key hash();
+  A_1 `error`();
+  MD5 dashed-name();
+
+  // Messages can have a return type with these names.
+  schema get(int a);
+  namespace get(int a);
+}
