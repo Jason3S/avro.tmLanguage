@@ -11,6 +11,3 @@ mynamespace
 
 # TextMate scope name
 enummember
-
-# From vscode-oniguruma, used by the grammar tests
-onig

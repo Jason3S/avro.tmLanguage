@@ -11,5 +11,5 @@ ignorePaths:
   - .gitignore
   - CHANGELOG.md
   - package-lock.json
-  - '*.snap'
+  - '*.caret'
   - 'samples/**/*.{avdl,avpr,avsc}' # Test data with made-up words
