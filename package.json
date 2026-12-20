@@ -1,6 +1,6 @@
 {
   "name": "avro.tmlanguage",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Avro IDL TextMate Language Definition",
   "scripts": {
     "test": "tmlanguage-to-caret avro.tmLanguage.json \"samples/**/*.avdl\" --check",
