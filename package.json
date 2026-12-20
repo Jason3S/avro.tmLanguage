@@ -5,9 +5,9 @@
   "scripts": {
     "test": "node --test \"test/**/*.test.mts\"",
     "test:update": "node --test --test-update-snapshots \"test/**/*.test.mts\"",
-    "typecheck": "tsc -p test",
     "test:caret": "tmlanguage-to-caret avro.tmLanguage.json \"samples/**/*.avdl\" --check",
-    "test:caret:update": "tmlanguage-to-caret avro.tmLanguage.json \"samples/**/*.avdl\" --write"
+    "test:caret:update": "tmlanguage-to-caret avro.tmLanguage.json \"samples/**/*.avdl\" --write",
+    "typecheck": "tsc -p test"
   },
   "repository": {
     "type": "git",
