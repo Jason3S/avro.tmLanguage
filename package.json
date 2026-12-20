@@ -1,6 +1,6 @@
 {
   "name": "avro.tmlanguage",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Avro IDL TextMate Language Definition",
   "scripts": {
     "test": "npm run test:grammar && npm run test:schema",
