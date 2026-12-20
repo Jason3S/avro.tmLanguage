@@ -128,26 +128,31 @@
 				},
 				{
 					"name":"constant.numeric.avro",
-					"match": "-?\\b[0-9]+(\\.[0-9]*)?\\b"
+					"match": "[-+]?(?:\\b0[xX](?:[0-9a-fA-F]+\\.?[0-9a-fA-F]*|\\.[0-9a-fA-F]+)(?:[pP][-+]?[0-9]+)?[lLfFdD]?|(?:\\b[0-9]+(?:\\.[0-9]*)?|\\B\\.[0-9]+)(?:[eE][-+]?[0-9]+)?[lLfFdD]?|\\b(?:NaN|Infinity))(?!\\w)"
 				}
+			]
+		},
+		"composite_types": {
+			"patterns": [
+				{"include": "#union"},
+				{"include": "#decimal"},
+				{"include": "#collections"}
 			]
 		},
 		"types": {
 			"patterns": [
-				{"include": "#union"},
-				{"include": "#decimal"},
-				{"include": "#collections"},
+				{"include": "#composite_types"},
 				{
 					"name": "support.type.primitive.avro",
-					"match": "\\b(int|long|string|boolean|float|double|null|bytes)\\b"
+					"match": "\\b(int|long|string|boolean|float|double|null|bytes)\\b(?![-.`])"
 				},
 				{
 					"name": "support.type.logical.avro",
-					"match": "\\b(date|time_ms|timestamp_ms|uuid)\\b"
+					"match": "\\b(date|time_ms|timestamp_ms|local_timestamp_ms|uuid)\\b(?![-.`])"
 				},
 				{
 					"name": "support.type.primitive.avro",
-					"match": "\\b(uint|void)\\b"
+					"match": "\\b(uint|void)\\b(?![-.`])"
 				}
 			]
 		},
@@ -190,7 +195,7 @@
 			}
 		},
 		"decimal": {
-			"match": "\\b(decimal)\\s*\\(([^)]+)\\)([^;]*)",
+			"match": "\\b(decimal)\\s*\\(([^)]+)\\)",
 			"captures": {
 				"1": {"name": "support.type.logical.avro" },
 				"2": {
@@ -201,14 +206,6 @@
 							"name":"constant.numeric.avro",
 							"match": "\\b[0-9]+\\b"
 						}
-					]
-				},
-				"3": {
-					"name": "meta.decimal.avro",
-					"patterns": [
-						{"include": "#comments"},
-						{"include": "#decorators"},
-						{"include": "#variable"}
 					]
 				}
 			}
@@ -289,49 +286,62 @@
 				"3": { "name": "variable.name.escape.avro" }
 			}
 		},
-		"field_default_value": {
+		"default_value": {
 			"name": "meta.default.avro",
 			"begin": "=",
-			"end": "(?=;)",
+			"end": "(?=[,;)])",
 			"patterns": [
 				{"include": "#strings"},
 				{"include": "#object"},
 				{"include": "#constants"}
 			]
 		},
-		"field_after_type": {
+		"after_type": {
 			"patterns": [
 				{"include": "#decorators"},
 				{"include": "#variable"},
 				{"include": "#comments"},
-				{"include": "#field_default_value"}
+				{"include": "#default_value"}
 			]
 		},
 		"field_user_type_entry": {
 			"name": "meta.field.user.avro",
-			"begin": "\\b\\w+",
+			"begin": "\\b\\w+(?:`?[-.]`?\\w+)*",
 			"beginCaptures": { "0": { "name": "entity.name.type.avro"}},
 			"end": "(?=;)",
 			"patterns": [
-				{"include": "#field_after_type"}
+				{"include": "#after_type"}
 			]
 		},
 		"field_base_type_entry": {
 			"name": "meta.field.base.avro",
-			"begin": "(?=(?:map|array|union|int|long|string|boolean|float|double|null|bytes|decimal|date|time_ms|timestamp_ms))",
+			"begin": "\\b(?:int|long|string|boolean|float|double|null|bytes|date|time_ms|timestamp_ms|local_timestamp_ms|uuid)\\b(?![-.`])",
+			"beginCaptures": { "0": { "patterns": [{"include": "#types"}]}},
 			"end": "(?=;)",
 			"patterns": [
-				{"include": "#types"},
-				{"include": "#field_after_type"}
+				{"include": "#after_type"}
 			]
 		},
-		"field_uuid_type_entry": {
+		"field_composite_type_entry": {
 			"name": "meta.field.base.avro",
-			"begin": "\\buuid\\b(?![-.`])",
+			"begin": "(?=\\b(?:(?:array|map)\\s*<|union\\s*{|decimal\\s*\\())",
+			"end": "(?=;)",
+			"patterns": [
+				{"include": "#composite_types"},
+				{"include": "#after_type"}
+			]
+		},
+		"field_fixed_type_entry": {
+			"name": "meta.field.base.avro",
+			"begin": "\\bfixed\\b(?=[^(;]+\\()",
 			"beginCaptures": { "0": { "name": "support.type.logical.avro"}},
 			"end": "(?=;)",
 			"patterns": [
-				{"include": "#field_after_type"}
+				{
+					"match": "\\(\\s*([0-9]+)\\s*\\)",
+					"captures": { "1": { "name": "constant.numeric.avro"}}
+				},
+				{"include": "#after_type"}
 			]
 		},
 		"field": {
@@ -341,7 +351,8 @@
 			"patterns": [
 				{"include": "#decorators"},
 				{"include": "#field_base_type_entry"},
-				{"include": "#field_uuid_type_entry"},
+				{"include": "#field_composite_type_entry"},
+				{"include": "#field_fixed_type_entry"},
 				{"include": "#field_user_type_entry"}
 			]
 		},
@@ -364,7 +375,7 @@
 		},
 		"declared_type": {
 			"name": "entity.name.type",
-			"match": "\\w+"
+			"match": "\\w+(?:`?[-.]`?\\w+)*"
 		},
 		"collections": {
 			"name": "meta.collection",
@@ -396,18 +407,8 @@
 				{"include": "#comments"},
 				{
 					"name": "entity.name.type.avro",
-					"match": "\\b\\w+\\b"
+					"match": "\\b\\w+(?:`?[-.]`?\\w+)*"
 				}
-			]
-		},
-		"function_param_default_value": {
-			"name": "meta.default.avro",
-			"begin": "=",
-			"end": "(?=[,)])",
-			"patterns": [
-				{"include": "#strings"},
-				{"include": "#object"},
-				{"include": "#constants"}
 			]
 		},
 		"function_param": {
@@ -416,7 +417,15 @@
 			"end": ",|(?=\\))",
 			"patterns": [
 				{
-					"begin": "\\w+",
+					"begin": "(?=\\b(?:(?:array|map)\\s*<|union\\s*{|decimal\\s*\\())",
+					"end": ",|(?=\\))",
+					"patterns": [
+						{"include": "#composite_types"},
+						{"include": "#after_type"}
+					]
+				},
+				{
+					"begin": "\\w+(?:`?[-.]`?\\w+)*",
 					"beginCaptures": {
 						"0": {
 							"name": "meta.function.param.type",
@@ -428,11 +437,8 @@
 					},
 					"end": ",|(?=\\))",
 					"patterns": [
-						{"include": "#decorators"},
-						{"include": "#variable"},
-						{"include": "#comments"},
-						{"include": "#function_param_default_value"}
-							]
+						{"include": "#after_type"}
+					]
 				},
 				{"include": "#comments"},
 				{"include": "#decorators"}
@@ -440,7 +446,7 @@
 		},
 		"function": {
 			"name": "meta.function",
-			"begin": "\\b([\\w`]+)\\s*\\(",
+			"begin": "\\b(?!decimal\\s*\\(\\s*[0-9])(\\w+(?:`?[-.]`?\\w+)*`?)\\s*\\(",
 			"end": "\\)",
 			"contentName": "meta.function.parameters.avro",
 			"beginCaptures": {
@@ -448,7 +454,7 @@
 					"name": "meta.function.name.avro",
 					"patterns": [{
 						"name":"entity.name.function.avro",
-						"match": "\\w+"
+						"match": "\\w+(?:`?[-.]`?\\w+)*"
 					}]
 				}
 			},

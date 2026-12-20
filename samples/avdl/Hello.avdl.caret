@@ -332,8 +332,8 @@ grammar: source.avro
 #               ^ meta.record.avro meta.field meta.field.base.avro meta.decimal.length constant.numeric.avro
 ^     decimal(9,2) finishRatio;
 #                ^ meta.record.avro meta.field meta.field.base.avro
-#                 ^ meta.record.avro meta.field meta.field.base.avro meta.decimal.avro
-#                  ^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decimal.avro variable.name.avro
+#                 ^ meta.record.avro meta.field meta.field.base.avro
+#                  ^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
 ^     decimal(9,2) finishRatio;
 #                             ^ meta.record.avro meta.field
 >   }

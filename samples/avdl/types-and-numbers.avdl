@@ -1,0 +1,56 @@
+protocol TypesAndNumbers {
+  record TypeNames {
+    dateRange userType; // starts with a built-in type
+    integer userType;
+    mapping userType;
+    org.foo.Key qualified;
+    org.date.Key qualified;
+    date.Key qualified;
+    foo-bar dashed;
+    int-range dashed;
+    `org`.`foo`.Key escaped;
+    org.foo.Key? optional = null;
+    local_timestamp_ms builtIn;
+    array<org.date.Key> list;
+    map<dateRange> dictionary;
+    union { null, org.foo.Key, int-range, local_timestamp_ms } either;
+  }
+
+  // A field may have the name of a type.
+  record FieldNames {
+    date date;
+    int long;
+    uuid string = "";
+    dateRange date;
+    array<int> map;
+    union { null, int } union = null;
+    decimal(9, 2) decimal;
+  }
+
+  record Defaults {
+    decimal(9,2) price = "x";
+    union { null, decimal(9,2) } price = null;
+    long first = 1, second = 2;
+    Key first, second = {"a": 1, "b": [2, 3]}, third;
+    int @order("ignore") first = 1, /** The second. */ @order("ignore") second = 2;
+    // Avro has no fixed fields. The size and the default are marked anyway.
+    fixed uuid(36) = "123e4567-e89b-12d3-a456-426614174000";
+    fixed MD5(16);
+  }
+
+  record Numbers {
+    long n = [0, 12L, -1L, 017, 0xFF, -0xffL];
+    double n = [1e5, -1.5E-3, 2., .5, -.5, +1.5, 1f, 2.5d, 0x1.8p3];
+    double n = [NaN, Infinity, -Infinity];
+    long notNumbers = [NaNs, x1e5, 1x, 1e];
+  }
+
+  org.foo.Key qualified(org.foo.Key a, dateRange b, date date, foo-bar c);
+  local_timestamp_ms builtIn(local_timestamp_ms at);
+  void dashed-name(int a);
+  void collections(array<int> a, map<org.foo.Key> b = {}, union { null, int } c = null, int d);
+  void defaults(array<int> a = [1, 2], int b = 3, string c = "a, b", int d);
+  decimal(9,2) decimals(decimal(9,2) price, int count);
+  union { null, decimal(9,2) } decimals(@order("ignore") decimal(9,2) @order("ignore") price, int count);
+  void throwing() throws org.foo.Failure, Other;
+}
