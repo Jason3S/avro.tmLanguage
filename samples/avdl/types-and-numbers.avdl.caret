@@ -68,6 +68,37 @@ grammar: source.avro
 ^     int-range dashed;
 #               ^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
 #                     ^ meta.record.avro meta.field
+>     fixed-point @order("ignore") dashed;
+# ^^^^ meta.record.avro
+#     ^^^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#                ^ meta.record.avro meta.field meta.field.user.avro
+^     fixed-point @order("ignore") dashed;
+#                 ^^^^^^ meta.record.avro meta.field meta.field.user.avro meta.decorator meta.decorator.name.avro keyword.control.avro
+#                       ^ meta.record.avro meta.field meta.field.user.avro meta.decorator
+#                        ^ meta.record.avro meta.field meta.field.user.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^     fixed-point @order("ignore") dashed;
+#                         ^^^^^^ meta.record.avro meta.field meta.field.user.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                               ^ meta.record.avro meta.field meta.field.user.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                ^ meta.record.avro meta.field meta.field.user.avro meta.decorator
+^     fixed-point @order("ignore") dashed;
+#                                 ^ meta.record.avro meta.field meta.field.user.avro
+#                                  ^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                                        ^ meta.record.avro meta.field
+>     fixed.Key qualified = "f(x)";
+# ^^^^ meta.record.avro
+#     ^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#              ^ meta.record.avro meta.field meta.field.user.avro
+^     fixed.Key qualified = "f(x)";
+#               ^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                        ^ meta.record.avro meta.field meta.field.user.avro
+#                         ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro
+^     fixed.Key qualified = "f(x)";
+#                          ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro
+#                           ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro string.quoted.double.avro
+#                            ^^^^ meta.record.avro meta.field meta.field.user.avro meta.default.avro string.quoted.double.avro
+^     fixed.Key qualified = "f(x)";
+#                                ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro string.quoted.double.avro
+#                                 ^ meta.record.avro meta.field
 >     `org`.`foo`.Key escaped;
 # ^^^^ meta.record.avro
 #     ^ meta.record.avro meta.field
@@ -423,6 +454,22 @@ grammar: source.avro
 ^     fixed MD5(16);
 #                 ^ meta.record.avro meta.field meta.field.base.avro
 #                  ^ meta.record.avro meta.field
+>     fixed MD5(/* size */ 16);
+# ^^^^ meta.record.avro
+#     ^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.logical.avro
+#          ^ meta.record.avro meta.field meta.field.base.avro
+^     fixed MD5(/* size */ 16);
+#           ^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#              ^ meta.record.avro meta.field meta.field.base.avro
+#               ^^ meta.record.avro meta.field meta.field.base.avro comment.block.avro punctuation.definition.comment.avro
+^     fixed MD5(/* size */ 16);
+#                 ^^^^^^ meta.record.avro meta.field meta.field.base.avro comment.block.avro
+#                       ^^ meta.record.avro meta.field meta.field.base.avro comment.block.avro punctuation.definition.comment.avro
+#                         ^ meta.record.avro meta.field meta.field.base.avro
+^     fixed MD5(/* size */ 16);
+#                          ^^ meta.record.avro meta.field meta.field.base.avro constant.numeric.avro
+#                            ^ meta.record.avro meta.field meta.field.base.avro
+#                             ^ meta.record.avro meta.field
 >   }
 # ^^ meta.record.avro
 >
@@ -571,6 +618,57 @@ grammar: source.avro
 #                                                 ^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
 ^   local_timestamp_ms builtIn(local_timestamp_ms at);
 #                                                   ^ meta.function
+>
+>   // The name of a return type can start with a keyword.
+#   ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>   fixed-point dashed(int a);
+#   ^^^^^^^^^^^ entity.name.type
+#               ^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                     ^ meta.function
+^   fixed-point dashed(int a);
+#                      ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+#                         ^ meta.function meta.function.parameters.avro meta.function.param
+#                          ^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+^   fixed-point dashed(int a);
+#                           ^ meta.function
+>   record-x dashed();
+#   ^^^^^^^^ entity.name.type
+#            ^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                  ^ meta.function
+^   record-x dashed();
+#                   ^ meta.function
+>   protocol-x dashed();
+#   ^^^^^^^^^^ entity.name.type
+#              ^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                    ^ meta.function
+^   protocol-x dashed();
+#                     ^ meta.function
+>   oneway-x dashed();
+#   ^^^^^^^^ entity.name.type
+#            ^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                  ^ meta.function
+^   oneway-x dashed();
+#                   ^ meta.function
+>   null.Key qualified();
+#   ^^^^^^^^ entity.name.type
+#            ^^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                     ^ meta.function
+^   null.Key qualified();
+#                      ^ meta.function
+>   true.Key qualified();
+#   ^^^^^^^^ entity.name.type
+#            ^^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                     ^ meta.function
+^   true.Key qualified();
+#                      ^ meta.function
+>   throws.Key qualified();
+#   ^^^^^^^^^^ entity.name.type
+#              ^^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                       ^ meta.function
+^   throws.Key qualified();
+#                        ^ meta.function
+>
 >   void dashed-name(int a);
 #   ^^^^ support.type.primitive.avro
 #        ^^^^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro

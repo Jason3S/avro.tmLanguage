@@ -8,6 +8,8 @@ protocol TypesAndNumbers {
     date.Key qualified;
     foo-bar dashed;
     int-range dashed;
+    fixed-point @order("ignore") dashed;
+    fixed.Key qualified = "f(x)";
     `org`.`foo`.Key escaped;
     org.foo.Key? optional = null;
     local_timestamp_ms builtIn;
@@ -36,6 +38,7 @@ protocol TypesAndNumbers {
     // Avro has no fixed fields. The size and the default are marked anyway.
     fixed uuid(36) = "123e4567-e89b-12d3-a456-426614174000";
     fixed MD5(16);
+    fixed MD5(/* size */ 16);
   }
 
   record Numbers {
@@ -47,6 +50,16 @@ protocol TypesAndNumbers {
 
   org.foo.Key qualified(org.foo.Key a, dateRange b, date date, foo-bar c);
   local_timestamp_ms builtIn(local_timestamp_ms at);
+
+  // The name of a return type can start with a keyword.
+  fixed-point dashed(int a);
+  record-x dashed();
+  protocol-x dashed();
+  oneway-x dashed();
+  null.Key qualified();
+  true.Key qualified();
+  throws.Key qualified();
+
   void dashed-name(int a);
   void collections(array<int> a, map<org.foo.Key> b = {}, union { null, int } c = null, int d);
   void defaults(array<int> a = [1, 2], int b = 3, string c = "a, b", int d);

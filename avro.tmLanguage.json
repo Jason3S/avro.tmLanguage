@@ -118,11 +118,11 @@
 			"patterns": [
 				{
 					"name": "keyword.struct.avro",
-					"match": "\\b(protocol|record)\\b"
+					"match": "\\b(protocol|record)\\b(?![-.`])"
 				},
 				{
 					"name": "keyword.other.avro",
-					"match": "\\b(oneway)\\b"
+					"match": "\\b(oneway)\\b(?![-.`])"
 				},
 				{
 					"name": "keyword.control.avro",
@@ -131,7 +131,7 @@
 				{ "include": "#types" },
 				{
 					"name":"constant.language.avro",
-					"match": "\\b(true|false|null)\\b"
+					"match": "\\b(true|false|null)\\b(?![-.`])"
 				},
 				{
 					"name":"constant.language.avro",
@@ -143,7 +143,7 @@
 			"patterns": [
 				{
 					"name":"constant.language.avro",
-					"match": "\\b(true|false|null)\\b"
+					"match": "\\b(true|false|null)\\b(?![-.`])"
 				},
 				{
 					"name":"constant.language.avro",
@@ -195,7 +195,7 @@
 			]
 		},
 		"fixed": {
-			"match": "\\b(fixed)\\b([^(]+)\\(([^)]+)\\)",
+			"match": "\\b(fixed)\\b(?![-.`])([^(]+)\\(([^)]+)\\)",
 			"captures": {
 				"1": {"name": "support.type.logical.avro"},
 				"2": {
@@ -354,13 +354,13 @@
 		},
 		"field_fixed_type_entry": {
 			"name": "meta.field.base.avro",
-			"begin": "\\bfixed\\b(?=[^(;]+\\()",
+			"begin": "\\bfixed\\b(?![-.`])(?=[^(;]+\\()",
 			"beginCaptures": { "0": { "name": "support.type.logical.avro"}},
 			"end": "(?=;)",
 			"patterns": [
 				{
 					"match": "\\(([^)]+)\\)",
-					"captures": { "1": { "patterns": [{"include": "#integer"}]}}
+					"captures": { "1": { "patterns": [{"include": "#comments"}, {"include": "#integer"}]}}
 				},
 				{"include": "#after_type"}
 			]
@@ -423,7 +423,7 @@
 		},
 		"throws": {
 			"name": "meta.throws",
-			"begin": "\\bthrows\\b",
+			"begin": "\\bthrows\\b(?![-.`])",
 			"beginCaptures": {
 				"0": {"name": "keyword.control.avro"}
 			},
