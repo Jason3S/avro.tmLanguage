@@ -102,7 +102,7 @@ To change the grammar:
 4. Run `npm run test:update`. It updates the `.caret` files, which record the scopes given to each part of the samples.
 5. Check that the changes in the `.caret` files are what you expect, and commit them.
 
-`npm test` checks that the grammar still matches the `.caret` files.
+Run `npm test` to check that the grammar still matches the `.caret` files.
 
 ## License
 
