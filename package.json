@@ -1,10 +1,12 @@
 {
   "name": "avro.tmlanguage",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Avro IDL TextMate Language Definition",
   "scripts": {
-    "test": "tmlanguage-to-caret avro.tmLanguage.json \"samples/**/*.avdl\" --check",
-    "test:update": "tmlanguage-to-caret avro.tmLanguage.json \"samples/**/*.avdl\" --write"
+    "test": "npm run test:grammar && npm run test:schema",
+    "test:update": "tmlanguage-to-caret avro.tmLanguage.json \"samples/**/*.avdl\" --write",
+    "test:grammar": "tmlanguage-to-caret avro.tmLanguage.json \"samples/**/*.avdl\" --check",
+    "test:schema": "node --test \"test/*.test.mts\""
   },
   "repository": {
     "type": "git",
@@ -32,6 +34,7 @@
     }
   },
   "devDependencies": {
-    "@streetsidesoftware/tmlanguage-to-caret": "^1.1.0"
+    "@streetsidesoftware/tmlanguage-to-caret": "^1.1.0",
+    "ajv": "^8.20.0"
   }
 }

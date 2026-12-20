@@ -1,0 +1,9 @@
+{
+    "type": "error",
+    "name": "Kaboom",
+    "namespace": "org.example",
+    "fields": [
+        { "name": "explanation", "type": "string" },
+        { "name": "result_code", "type": "int", "default": -1 }
+    ]
+}

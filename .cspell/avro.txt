@@ -11,3 +11,6 @@ mynamespace
 
 # TextMate scope name
 enummember
+
+# Syntax highlighter that uses TextMate grammars
+shiki
