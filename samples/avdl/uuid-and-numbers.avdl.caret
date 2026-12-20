@@ -1,0 +1,286 @@
+---
+source: uuid-and-numbers.avdl
+grammar: source.avro
+---
+> protocol UuidAndNumbers {
+# ^^^^^^^^ keyword.struct.avro
+#          ^^^^^^^^^^^^^^ entity.name.type.avro
+>   record Uuids {
+#   ^^^^^^ keyword.struct.record.avro
+#          ^^^^^ entity.name.type.avro
+>     uuid id;
+# ^^^^ meta.record.avro
+#     ^^^^ meta.record.avro meta.field meta.field.base.avro support.type.logical.avro
+#         ^ meta.record.avro meta.field meta.field.base.avro
+^     uuid id;
+#          ^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#            ^ meta.record.avro meta.field
+>     uuid uuid; // the field name is not a type
+# ^^^^ meta.record.avro
+#     ^^^^ meta.record.avro meta.field meta.field.base.avro support.type.logical.avro
+#         ^ meta.record.avro meta.field meta.field.base.avro
+^     uuid uuid; // the field name is not a type
+#          ^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#              ^ meta.record.avro meta.field
+#               ^ meta.record.avro
+^     uuid uuid; // the field name is not a type
+#                ^^ meta.record.avro comment.line.double-slash.avro punctuation.definition.comment.avro
+#                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.record.avro comment.line.double-slash.avro
+>     uuid @order("ignore") ignored;
+# ^^^^ meta.record.avro
+#     ^^^^ meta.record.avro meta.field meta.field.base.avro support.type.logical.avro
+#         ^ meta.record.avro meta.field meta.field.base.avro
+^     uuid @order("ignore") ignored;
+#          ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.name.avro keyword.control.avro
+#                ^ meta.record.avro meta.field meta.field.base.avro meta.decorator
+#                 ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^     uuid @order("ignore") ignored;
+#                  ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                        ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                         ^ meta.record.avro meta.field meta.field.base.avro meta.decorator
+^     uuid @order("ignore") ignored;
+#                          ^ meta.record.avro meta.field meta.field.base.avro
+#                           ^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                  ^ meta.record.avro meta.field
+>     uuid id = "123e4567-e89b-12d3-a456-426614174000";
+# ^^^^ meta.record.avro
+#     ^^^^ meta.record.avro meta.field meta.field.base.avro support.type.logical.avro
+#         ^ meta.record.avro meta.field meta.field.base.avro
+^     uuid id = "123e4567-e89b-12d3-a456-426614174000";
+#          ^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#            ^ meta.record.avro meta.field meta.field.base.avro
+#             ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     uuid id = "123e4567-e89b-12d3-a456-426614174000";
+#              ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#               ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+#                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+^     uuid id = "123e4567-e89b-12d3-a456-426614174000";
+#                                                    ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+#                                                     ^ meta.record.avro meta.field
+>     uuidV4 userType; // a user-defined type that starts with uuid
+# ^^^^ meta.record.avro
+#     ^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#           ^ meta.record.avro meta.field meta.field.user.avro
+^     uuidV4 userType; // a user-defined type that starts with uuid
+#            ^^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                    ^ meta.record.avro meta.field
+#                     ^ meta.record.avro
+^     uuidV4 userType; // a user-defined type that starts with uuid
+#                      ^^ meta.record.avro comment.line.double-slash.avro punctuation.definition.comment.avro
+#                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.record.avro comment.line.double-slash.avro
+>     uuid_t userType;
+# ^^^^ meta.record.avro
+#     ^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#           ^ meta.record.avro meta.field meta.field.user.avro
+^     uuid_t userType;
+#            ^^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                    ^ meta.record.avro meta.field
+>     myuuid userType;
+# ^^^^ meta.record.avro
+#     ^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#           ^ meta.record.avro meta.field meta.field.user.avro
+^     myuuid userType;
+#            ^^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                    ^ meta.record.avro meta.field
+>     `uuid` userType; // an escaped name is a user-defined type
+# ^^^^ meta.record.avro
+#     ^ meta.record.avro meta.field
+#      ^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+^     `uuid` userType; // an escaped name is a user-defined type
+#          ^^ meta.record.avro meta.field meta.field.user.avro
+#            ^^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                    ^ meta.record.avro meta.field
+^     `uuid` userType; // an escaped name is a user-defined type
+#                     ^ meta.record.avro
+#                      ^^ meta.record.avro comment.line.double-slash.avro punctuation.definition.comment.avro
+#                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.record.avro comment.line.double-slash.avro
+>     uuid.Key userType; // a type in the namespace uuid
+# ^^^^ meta.record.avro
+#     ^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#         ^ meta.record.avro meta.field meta.field.user.avro
+^     uuid.Key userType; // a type in the namespace uuid
+#          ^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#             ^ meta.record.avro meta.field meta.field.user.avro
+#              ^^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+^     uuid.Key userType; // a type in the namespace uuid
+#                      ^ meta.record.avro meta.field
+#                       ^ meta.record.avro
+#                        ^^ meta.record.avro comment.line.double-slash.avro punctuation.definition.comment.avro
+^     uuid.Key userType; // a type in the namespace uuid
+#                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.record.avro comment.line.double-slash.avro
+>     uuid-x userType; // a name can contain a dash
+# ^^^^ meta.record.avro
+#     ^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#         ^ meta.record.avro meta.field meta.field.user.avro
+^     uuid-x userType; // a name can contain a dash
+#          ^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#           ^ meta.record.avro meta.field meta.field.user.avro
+#            ^^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+^     uuid-x userType; // a name can contain a dash
+#                    ^ meta.record.avro meta.field
+#                     ^ meta.record.avro
+#                      ^^ meta.record.avro comment.line.double-slash.avro punctuation.definition.comment.avro
+^     uuid-x userType; // a name can contain a dash
+#                        ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.record.avro comment.line.double-slash.avro
+>   }
+# ^^ meta.record.avro
+>
+>   record Numbers {
+#   ^^^^^^ keyword.struct.record.avro
+#          ^^^^^^^ entity.name.type.avro
+>     int positive = 1;
+# ^^^^ meta.record.avro
+#     ^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#        ^ meta.record.avro meta.field meta.field.base.avro
+^     int positive = 1;
+#         ^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                 ^ meta.record.avro meta.field meta.field.base.avro
+#                  ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     int positive = 1;
+#                   ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                    ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                     ^ meta.record.avro meta.field
+>     int negative = -1;
+# ^^^^ meta.record.avro
+#     ^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#        ^ meta.record.avro meta.field meta.field.base.avro
+^     int negative = -1;
+#         ^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                 ^ meta.record.avro meta.field meta.field.base.avro
+#                  ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     int negative = -1;
+#                   ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                    ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                      ^ meta.record.avro meta.field
+>     int negative=-1;
+# ^^^^ meta.record.avro
+#     ^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#        ^ meta.record.avro meta.field meta.field.base.avro
+^     int negative=-1;
+#         ^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                 ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                  ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+^     int negative=-1;
+#                    ^ meta.record.avro meta.field
+>     double negative = -12.5;
+# ^^^^ meta.record.avro
+#     ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#           ^ meta.record.avro meta.field meta.field.base.avro
+^     double negative = -12.5;
+#            ^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                    ^ meta.record.avro meta.field meta.field.base.avro
+#                     ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     double negative = -12.5;
+#                      ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                       ^^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                            ^ meta.record.avro meta.field
+>     array<int> list = [-1, 2, -3];
+# ^^^^ meta.record.avro
+#     ^^^^^ meta.record.avro meta.field meta.field.base.avro storage.type.collection.avro
+#          ^ meta.record.avro meta.field meta.field.base.avro
+^     array<int> list = [-1, 2, -3];
+#           ^^^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro support.type.primitive.avro
+#              ^ meta.record.avro meta.field meta.field.base.avro
+#               ^ meta.record.avro meta.field meta.field.base.avro
+^     array<int> list = [-1, 2, -3];
+#                ^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                    ^ meta.record.avro meta.field meta.field.base.avro
+#                     ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     array<int> list = [-1, 2, -3];
+#                      ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                       ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                        ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+^     array<int> list = [-1, 2, -3];
+#                          ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                            ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                             ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     array<int> list = [-1, 2, -3];
+#                               ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                                 ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                  ^ meta.record.avro meta.field
+>     map<int> object = {"a": -1};
+# ^^^^ meta.record.avro
+#     ^^^ meta.record.avro meta.field meta.field.base.avro storage.type.collection.avro
+#        ^ meta.record.avro meta.field meta.field.base.avro
+^     map<int> object = {"a": -1};
+#         ^^^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro support.type.primitive.avro
+#            ^ meta.record.avro meta.field meta.field.base.avro
+#             ^ meta.record.avro meta.field meta.field.base.avro
+^     map<int> object = {"a": -1};
+#              ^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                    ^ meta.record.avro meta.field meta.field.base.avro
+#                     ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     map<int> object = {"a": -1};
+#                      ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                       ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                        ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+^     map<int> object = {"a": -1};
+#                         ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+#                          ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+#                           ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     map<int> object = {"a": -1};
+#                             ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                               ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                ^ meta.record.avro meta.field
+>     int notPartOfNumber = - 1;
+# ^^^^ meta.record.avro
+#     ^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#        ^ meta.record.avro meta.field meta.field.base.avro
+^     int notPartOfNumber = - 1;
+#         ^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                        ^ meta.record.avro meta.field meta.field.base.avro
+#                         ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     int notPartOfNumber = - 1;
+#                          ^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                             ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                              ^ meta.record.avro meta.field
+>     int notPartOfNumber = -A;
+# ^^^^ meta.record.avro
+#     ^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#        ^ meta.record.avro meta.field meta.field.base.avro
+^     int notPartOfNumber = -A;
+#         ^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                        ^ meta.record.avro meta.field meta.field.base.avro
+#                         ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     int notPartOfNumber = -A;
+#                          ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                            ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.language.avro
+#                             ^ meta.record.avro meta.field
+>   }
+# ^^ meta.record.avro
+>
+>   int add(uuid id, int negative = -1, int positive = 5);
+#   ^^^ support.type.primitive.avro
+#       ^^^ meta.function meta.function.name.avro entity.name.function.avro
+#          ^ meta.function
+^   int add(uuid id, int negative = -1, int positive = 5);
+#           ^^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.logical.avro
+#               ^ meta.function meta.function.parameters.avro meta.function.param
+#                ^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+^   int add(uuid id, int negative = -1, int positive = 5);
+#                  ^ meta.function meta.function.parameters.avro meta.function.param
+#                   ^ meta.function meta.function.parameters.avro meta.function.param
+#                    ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+^   int add(uuid id, int negative = -1, int positive = 5);
+#                       ^ meta.function meta.function.parameters.avro meta.function.param
+#                        ^^^^^^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#                                ^ meta.function meta.function.parameters.avro meta.function.param
+^   int add(uuid id, int negative = -1, int positive = 5);
+#                                 ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+#                                  ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+#                                   ^^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro constant.numeric.avro
+^   int add(uuid id, int negative = -1, int positive = 5);
+#                                     ^ meta.function meta.function.parameters.avro meta.function.param
+#                                      ^ meta.function meta.function.parameters.avro meta.function.param
+#                                       ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+^   int add(uuid id, int negative = -1, int positive = 5);
+#                                          ^ meta.function meta.function.parameters.avro meta.function.param
+#                                           ^^^^^^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#                                                   ^ meta.function meta.function.parameters.avro meta.function.param
+^   int add(uuid id, int negative = -1, int positive = 5);
+#                                                    ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+#                                                     ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+#                                                      ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro constant.numeric.avro
+^   int add(uuid id, int negative = -1, int positive = 5);
+#                                                       ^ meta.function
+> }

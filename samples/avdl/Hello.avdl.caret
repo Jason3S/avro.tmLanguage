@@ -285,8 +285,8 @@ grammar: source.avro
 #                    ^ meta.error.avro meta.field meta.field.base.avro
 #                     ^ meta.error.avro meta.field meta.field.base.avro meta.default.avro
 ^     int result_code = -1;
-#                      ^^ meta.error.avro meta.field meta.field.base.avro meta.default.avro
-#                        ^ meta.error.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                      ^ meta.error.avro meta.field meta.field.base.avro meta.default.avro
+#                       ^^ meta.error.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
 #                         ^ meta.error.avro meta.field
 >   }
 # ^^ meta.error.avro
