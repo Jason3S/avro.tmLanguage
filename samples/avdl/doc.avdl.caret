@@ -1,0 +1,1411 @@
+---
+source: doc.avdl
+grammar: source.avro
+---
+> /**
+# ^^ comment.block.avro punctuation.definition.comment.avro
+#   ^ comment.block.avro
+> # AVDL
+# ^^^^^^ comment.block.avro
+>
+> ## Introduction
+# ^^^^^^^^^^^^^^^ comment.block.avro
+>
+> This document defines Avro IDL, a higher-level language for authoring Avro schemata. Before reading this document, you should have familiarity with the concepts of schemata and protocols, as well as the various primitive and complex types available in Avro.
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>
+> ## Overview
+# ^^^^^^^^^^^ comment.block.avro
+>
+> Purpose
+# ^^^^^^^ comment.block.avro
+> The aim of the Avro IDL language is to enable developers to author schemata in a way that feels more similar to common programming languages like Java, C++, or Python. Additionally, the Avro IDL language may feel more familiar for those users who have previously used the interface description languages (IDLs) in other frameworks like Thrift, Protocol Buffers, or CORBA.
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>
+> ## Usage
+# ^^^^^^^^ comment.block.avro
+>
+> Each Avro IDL file defines a single Avro Protocol, and thus generates as its output a JSON-format Avro Protocol file with extension .avpr.
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>
+> To convert a .avdl file into a .avpr file, it may be processed by the idl tool. For example:
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>
+> ```
+# ^^^ comment.block.avro
+> $ java -jar avro-tools.jar idl src/test/idl/input/namespaces.avdl /tmp/namespaces.avpr
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> $ head /tmp/namespaces.avpr
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> {
+# ^ comment.block.avro
+>   "protocol" : "TestNamespace",
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>   "namespace" : "avro.test.protocol",
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> ```
+# ^^^ comment.block.avro
+>
+> The idl tool can also process input to and from stdin and stdout. See idl --help for full usage information.
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>
+> A Maven plugin is also provided to compile .avdl files. To use it, add something like the following to your pom.xml:
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>
+> ```xml
+# ^^^^^^ comment.block.avro
+> <build>
+# ^^^^^^^ comment.block.avro
+>   <plugins>
+# ^^^^^^^^^^^ comment.block.avro
+>     <plugin>
+# ^^^^^^^^^^^^ comment.block.avro
+>       <groupId>org.apache.avro</groupId>
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>       <artifactId>avro-maven-plugin</artifactId>
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>       <executions>
+# ^^^^^^^^^^^^^^^^^^ comment.block.avro
+>         <execution>
+# ^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>           <goals>
+# ^^^^^^^^^^^^^^^^^ comment.block.avro
+>             <goal>idl-protocol</goal>
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>           </goals>
+# ^^^^^^^^^^^^^^^^^^ comment.block.avro
+>         </execution>
+# ^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>       </executions>
+# ^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>     </plugin>
+# ^^^^^^^^^^^^^ comment.block.avro
+>   </plugins>
+# ^^^^^^^^^^^^ comment.block.avro
+> </build>
+# ^^^^^^^^ comment.block.avro
+> ```
+# ^^^ comment.block.avro
+>
+> ## Defining a Protocol in Avro IDL
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>
+> An Avro IDL file consists of exactly one protocol definition. The minimal protocol is defined by the following code:
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+> */
+# ^^ comment.block.avro punctuation.definition.comment.avro
+>
+> protocol MyProtocol {
+# ^^^^^^^^ keyword.struct.avro
+#          ^^^^^^^^^^ entity.name.type.avro
+> }
+>
+> /* This is equivalent to (and generates) the following JSON protocol definition:
+# ^^ comment.block.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>
+> ```jsonc
+# ^^^^^^^^ comment.block.avro
+> {
+# ^ comment.block.avro
+>     "protocol": "MyProtocol",
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>     "types": [],
+# ^^^^^^^^^^^^^^^^ comment.block.avro
+>     "messages": {}
+# ^^^^^^^^^^^^^^^^^^ comment.block.avro
+> }
+# ^ comment.block.avro
+> ```
+# ^^^ comment.block.avro
+> */
+# ^^ comment.block.avro punctuation.definition.comment.avro
+>
+> // The namespace of the protocol may be changed using the @namespace annotation:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // ```avro
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^ comment.line.double-slash.avro
+> @namespace("mynamespace")
+# ^^^^^^^^^^ meta.decorator meta.decorator.name.avro keyword.control.avro
+#           ^ meta.decorator
+#            ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+^ @namespace("mynamespace")
+#             ^^^^^^^^^^^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                        ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                         ^ meta.decorator
+> protocol MyProtocol {
+# ^^^^^^^^ keyword.struct.avro
+#          ^^^^^^^^^^ entity.name.type.avro
+> }
+> // ```
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^ comment.line.double-slash.avro
+>
+> // This notation is used throughout Avro IDL as a way of specifying properties for the annotated element, as will be described later in this document.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // Protocols in Avro IDL can contain the following items:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // -   Imports of external protocol and schema files.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // -   Definitions of named schemata, including records, errors, enums, and fixeds.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // -   Definitions of RPC messages
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // ## Imports
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // Files may be imported in one of three formats:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // -   An IDL file may be imported with a statement like:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> //     ```avro
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^ comment.line.double-slash.avro
+>     import idl "foo.avdl";
+#     ^^^^^^ keyword.avro
+#            ^^^ keyword.avro
+#                ^ string.quoted.double.avro
+^     import idl "foo.avdl";
+#                 ^^^^^^^^ string.quoted.double.avro
+#                         ^ string.quoted.double.avro
+> //     ```
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^ comment.line.double-slash.avro
+> // -   A JSON protocol file may be imported with a statement like:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> //     ```avro
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^ comment.line.double-slash.avro
+>     import protocol "foo.avpr";
+#     ^^^^^^ keyword.avro
+#            ^^^^^^^^ keyword.avro
+#                     ^ string.quoted.double.avro
+^     import protocol "foo.avpr";
+#                      ^^^^^^^^ string.quoted.double.avro
+#                              ^ string.quoted.double.avro
+> //     ```
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^ comment.line.double-slash.avro
+> // -   A JSON schema file may be imported with a statement like:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> //     ```avro
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^ comment.line.double-slash.avro
+>     import schema "foo.avsc";
+#     ^^^^^^ keyword.avro
+#            ^^^^^^ keyword.avro
+#                   ^ string.quoted.double.avro
+^     import schema "foo.avsc";
+#                    ^^^^^^^^ string.quoted.double.avro
+#                            ^ string.quoted.double.avro
+> //     ```
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^ comment.line.double-slash.avro
+> //     Messages and types in the imported file are added to this file's protocol.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // Imported file names are resolved relative to the current IDL file.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+>
+> // Defining an Enumeration
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // Enums are defined in Avro IDL using a syntax similar to C or Java. An Avro Enum supports optional default values. In the case that a reader schema is unable to recognize a symbol written by the writer, the reader will fall back to using the defined default value. This default is only used when an incompatible symbol is read. It is not used if the enum field is missing.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // Example Writer Enum Definition
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> enum Shapes {
+# ^^^^ keyword.struct.enum.avro
+#      ^^^^^^ entity.name.type.avro
+>   SQUARE, // with 4 sides, a RECTANGLE might be better
+# ^^ meta.enum.declaration.avro
+#   ^^^^^^ meta.enum.declaration.avro variable.other.enummember.avro
+#         ^^ meta.enum.declaration.avro
+^   SQUARE, // with 4 sides, a RECTANGLE might be better
+#           ^^ meta.enum.declaration.avro comment.line.double-slash.avro punctuation.definition.comment.avro
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.enum.declaration.avro comment.line.double-slash.avro
+>   TRIANGLE,
+# ^^ meta.enum.declaration.avro
+#   ^^^^^^^^ meta.enum.declaration.avro variable.other.enummember.avro
+#           ^ meta.enum.declaration.avro
+>   CIRCLE, OVAL
+# ^^ meta.enum.declaration.avro
+#   ^^^^^^ meta.enum.declaration.avro variable.other.enummember.avro
+#         ^^ meta.enum.declaration.avro
+^   CIRCLE, OVAL
+#           ^^^^ meta.enum.declaration.avro variable.other.enummember.avro
+> }
+>
+> // Example Reader Enum Definition
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> enum Shapes {
+# ^^^^ keyword.struct.enum.avro
+#      ^^^^^^ entity.name.type.avro
+>   SQUARE, TRIANGLE, CIRCLE
+# ^^ meta.enum.declaration.avro
+#   ^^^^^^ meta.enum.declaration.avro variable.other.enummember.avro
+#         ^^ meta.enum.declaration.avro
+^   SQUARE, TRIANGLE, CIRCLE
+#           ^^^^^^^^ meta.enum.declaration.avro variable.other.enummember.avro
+#                   ^^ meta.enum.declaration.avro
+#                     ^^^^^^ meta.enum.declaration.avro variable.other.enummember.avro
+> } = CIRCLE;
+#     ^^^^^^ constant.language.avro
+>
+> // In the above example, the reader will use the default value of CIRCLE whenever reading data written with the OVAL symbol of the writer. Also note that, unlike the JSON format, anonymous enums cannot be defined.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // Defining a Fixed Length Field
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // Fixed fields are defined using the following syntax:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> fixed MD5(16);
+# ^^^^^ support.type.logical.avro
+#      ^ meta.fixed.avro
+#       ^^^ meta.fixed.avro entity.name.type.avro
+^ fixed MD5(16);
+#           ^^ meta.fixed.length constant.numeric.avro
+>
+> // This example defines a fixed-length type called MD5 which contains 16 bytes.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // Defining Records and Errors
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // Records are defined in Avro IDL using a syntax similar to a struct definition in C:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> record Employee {
+# ^^^^^^ keyword.struct.record.avro
+#        ^^^^^^^^ entity.name.type.avro
+>   string name;
+# ^^ meta.record.avro
+#   ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#         ^ meta.record.avro meta.field meta.field.base.avro
+^   string name;
+#          ^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#              ^ meta.record.avro meta.field
+>   boolean active = true;
+# ^^ meta.record.avro
+#   ^^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#          ^ meta.record.avro meta.field meta.field.base.avro
+^   boolean active = true;
+#           ^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                 ^ meta.record.avro meta.field meta.field.base.avro
+#                  ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^   boolean active = true;
+#                   ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                    ^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.language.avro
+#                        ^ meta.record.avro meta.field
+>   long salary;
+# ^^ meta.record.avro
+#   ^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#       ^ meta.record.avro meta.field meta.field.base.avro
+^   long salary;
+#        ^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#              ^ meta.record.avro meta.field
+> }
+>
+> // The above example defines a record with the name “Employee” with three fields.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // To define an error, simply use the keyword error instead of record. For example:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> error Kaboom {
+# ^^^^^ keyword.struct.error.avro
+#       ^^^^^^ entity.name.type.avro
+>   string explanation;
+# ^^ meta.error.avro
+#   ^^^^^^ meta.error.avro meta.field meta.field.base.avro support.type.primitive.avro
+#         ^ meta.error.avro meta.field meta.field.base.avro
+^   string explanation;
+#          ^^^^^^^^^^^ meta.error.avro meta.field meta.field.base.avro variable.name.avro
+#                     ^ meta.error.avro meta.field
+>   int result_code = -1;
+# ^^ meta.error.avro
+#   ^^^ meta.error.avro meta.field meta.field.base.avro support.type.primitive.avro
+#      ^ meta.error.avro meta.field meta.field.base.avro
+^   int result_code = -1;
+#       ^^^^^^^^^^^ meta.error.avro meta.field meta.field.base.avro variable.name.avro
+#                  ^ meta.error.avro meta.field meta.field.base.avro
+#                   ^ meta.error.avro meta.field meta.field.base.avro meta.default.avro
+^   int result_code = -1;
+#                    ^^ meta.error.avro meta.field meta.field.base.avro meta.default.avro
+#                      ^ meta.error.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                       ^ meta.error.avro meta.field
+> }
+>
+> // Each field in a record or error consists of a type and a name, optional property annotations and an optional default value.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // A type reference in Avro IDL must be one of:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // A primitive type
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // A logical type
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // A named schema defined prior to this usage in the same Protocol
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // A complex type (array, map, or union)
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // Primitive Types
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // The primitive types supported by Avro IDL are the same as those supported by Avro's JSON format. This list includes int, long, string, boolean, float, double, null, and bytes.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // Logical Types
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // Some of the logical types supported by Avro's JSON format are also supported by Avro IDL. The currently supported types are:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // decimal (logical type decimal)
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // date (logical type date)
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // time_ms (logical type time-millis)
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // timestamp_ms (logical type timestamp-millis)
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // For example:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> record Job {
+# ^^^^^^ keyword.struct.record.avro
+#        ^^^ entity.name.type.avro
+>   string jobid;
+# ^^ meta.record.avro
+#   ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#         ^ meta.record.avro meta.field meta.field.base.avro
+^   string jobid;
+#          ^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#               ^ meta.record.avro meta.field
+>   date submitDate;
+# ^^ meta.record.avro
+#   ^^^^ meta.record.avro meta.field meta.field.base.avro support.type.logical.avro
+#       ^ meta.record.avro meta.field meta.field.base.avro
+^   date submitDate;
+#        ^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                  ^ meta.record.avro meta.field
+>   time_ms submitTime;
+# ^^ meta.record.avro
+#   ^^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.logical.avro
+#          ^ meta.record.avro meta.field meta.field.base.avro
+^   time_ms submitTime;
+#           ^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                     ^ meta.record.avro meta.field
+>   timestamp_ms finishTime;
+# ^^ meta.record.avro
+#   ^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.logical.avro
+#               ^ meta.record.avro meta.field meta.field.base.avro
+^   timestamp_ms finishTime;
+#                ^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                          ^ meta.record.avro meta.field
+>   decimal(9,2) finishRatio;
+# ^^ meta.record.avro
+#   ^^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.logical.avro
+#          ^ meta.record.avro meta.field meta.field.base.avro
+^   decimal(9,2) finishRatio;
+#           ^ meta.record.avro meta.field meta.field.base.avro meta.decimal.length constant.numeric.avro
+#            ^ meta.record.avro meta.field meta.field.base.avro meta.decimal.length
+#             ^ meta.record.avro meta.field meta.field.base.avro meta.decimal.length constant.numeric.avro
+^   decimal(9,2) finishRatio;
+#              ^ meta.record.avro meta.field meta.field.base.avro
+#               ^ meta.record.avro meta.field meta.field.base.avro meta.decimal.avro
+#                ^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decimal.avro variable.name.avro
+^   decimal(9,2) finishRatio;
+#                           ^ meta.record.avro meta.field
+>   fixed uuid(36) = "123e4567-e89b-12d3-a456-426614174000";
+# ^^ meta.record.avro
+#   ^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#        ^ meta.record.avro meta.field meta.field.user.avro
+^   fixed uuid(36) = "123e4567-e89b-12d3-a456-426614174000";
+#         ^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#             ^ meta.record.avro meta.field meta.field.user.avro
+#              ^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+^   fixed uuid(36) = "123e4567-e89b-12d3-a456-426614174000";
+#                ^^ meta.record.avro meta.field meta.field.user.avro
+#                  ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro
+#                   ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro
+^   fixed uuid(36) = "123e4567-e89b-12d3-a456-426614174000";
+#                    ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro string.quoted.double.avro
+#                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro meta.default.avro string.quoted.double.avro
+#                                                         ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro string.quoted.double.avro
+^   fixed uuid(36) = "123e4567-e89b-12d3-a456-426614174000";
+#                                                          ^ meta.record.avro meta.field
+>   string `error`;
+# ^^ meta.record.avro
+#   ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#         ^ meta.record.avro meta.field meta.field.base.avro
+^   string `error`;
+#          ^ meta.record.avro meta.field meta.field.base.avro variable.name.escape.avro
+#           ^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                ^ meta.record.avro meta.field meta.field.base.avro variable.name.escape.avro
+^   string `error`;
+#                 ^ meta.record.avro meta.field
+> }
+>
+> // References to Named Schemata
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // If a named schema has already been defined in the same Avro IDL file, it may be referenced by name as if it were a primitive type:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> record Card {
+# ^^^^^^ keyword.struct.record.avro
+#        ^^^^ entity.name.type.avro
+>   Suit suit; // refers to the enum Card defined above
+# ^^ meta.record.avro
+#   ^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#       ^ meta.record.avro meta.field meta.field.user.avro
+^   Suit suit; // refers to the enum Card defined above
+#        ^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#            ^ meta.record.avro meta.field
+#             ^ meta.record.avro
+^   Suit suit; // refers to the enum Card defined above
+#              ^^ meta.record.avro comment.line.double-slash.avro punctuation.definition.comment.avro
+#                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.record.avro comment.line.double-slash.avro
+>   int number;
+# ^^ meta.record.avro
+#   ^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#      ^ meta.record.avro meta.field meta.field.base.avro
+^   int number;
+#       ^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#             ^ meta.record.avro meta.field
+> }
+>
+> // Default Values
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // Default values for fields may be optionally specified by using an equals sign after the field name followed by a JSON expression indicating the default value. This JSON is interpreted as described in the spec.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // Complex Types
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // Arrays
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^ comment.line.double-slash.avro
+> // Array types are written in a manner that will seem familiar to C++ or Java programmers. An array of any type t is denoted array<t>. For example, an array of strings is denoted array<string>, and a multidimensional array of Foo records would be array<array<Foo>>.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // Maps
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^ comment.line.double-slash.avro
+> // Map types are written similarly to array types. An array that contains values of type t is written map<t>. As in the JSON schema format, all maps contain string-type keys.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // Unions
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^ comment.line.double-slash.avro
+> // Union types are denoted as union { typeA, typeB, typeC, ... }. For example, this record contains a string field that is optional (unioned with null):
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> record RecordWithUnion {
+# ^^^^^^ keyword.struct.record.avro
+#        ^^^^^^^^^^^^^^^ entity.name.type.avro
+>   union { null /* null needs to be first */, string } optionalString;
+# ^^ meta.record.avro
+#   ^^^^^ meta.record.avro meta.field meta.field.base.avro keyword.struct.union.avro
+#        ^^ meta.record.avro meta.field meta.field.base.avro
+^   union { null /* null needs to be first */, string } optionalString;
+#          ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#           ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#               ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+^   union { null /* null needs to be first */, string } optionalString;
+#                ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro comment.block.avro punctuation.definition.comment.avro
+#                  ^^^^^^^^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro comment.block.avro
+#                                          ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro comment.block.avro punctuation.definition.comment.avro
+^   union { null /* null needs to be first */, string } optionalString;
+#                                            ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                                              ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#                                                    ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+^   union { null /* null needs to be first */, string } optionalString;
+#                                                     ^ meta.record.avro meta.field meta.field.base.avro
+#                                                      ^ meta.record.avro meta.field meta.field.base.avro
+#                                                       ^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+^   union { null /* null needs to be first */, string } optionalString;
+#                                                                     ^ meta.record.avro meta.field
+> }
+>
+> // Note that the same restrictions apply to Avro IDL unions as apply to unions defined in the JSON format; namely, a record may not contain multiple elements of the same type.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // Defining RPC Messages
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // The syntax to define an RPC message within a Avro IDL protocol is similar to the syntax for a method declaration within a C header file or a Java interface. To define an RPC message add which takes two arguments named foo and bar, returning an int, simply include the following definition within the protocol:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> int add(int foo, int bar = 0);
+# ^^^ support.type.primitive.avro
+#     ^^^ meta.function meta.function.name.avro entity.name.function.avro
+#        ^ meta.function
+^ int add(int foo, int bar = 0);
+#         ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+#            ^ meta.function meta.function.parameters.avro meta.function.param
+#             ^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+^ int add(int foo, int bar = 0);
+#                ^ meta.function meta.function.parameters.avro meta.function.param
+#                 ^ meta.function meta.function.parameters.avro meta.function.param
+#                  ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+^ int add(int foo, int bar = 0);
+#                     ^ meta.function meta.function.parameters.avro meta.function.param
+#                      ^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#                         ^ meta.function meta.function.parameters.avro meta.function.param
+^ int add(int foo, int bar = 0);
+#                          ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+#                           ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+#                            ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro constant.numeric.avro
+^ int add(int foo, int bar = 0);
+#                             ^ meta.function
+>
+> // Message arguments, like record fields, may specify default values.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // To define a message with no response, you may use the alias void, equivalent to the Avro null type:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> void logMessage(string message);
+# ^^^^ support.type.primitive.avro
+#      ^^^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                ^ meta.function
+^ void logMessage(string message);
+#                 ^^^^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+#                       ^ meta.function meta.function.parameters.avro meta.function.param
+#                        ^^^^^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+^ void logMessage(string message);
+#                               ^ meta.function
+>
+> // If you have previously defined an error type within the same protocol, you may declare that a message can throw this error using the syntax:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> void goKaboom() throws Kaboom;
+# ^^^^ support.type.primitive.avro
+#      ^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#              ^ meta.function
+^ void goKaboom() throws Kaboom;
+#               ^ meta.function
+#                 ^^^^^^ meta.throws keyword.control.avro
+#                       ^ meta.throws
+^ void goKaboom() throws Kaboom;
+#                        ^^^^^^ meta.throws entity.name.type.avro
+>
+> // To define a one-way message, use the keyword oneway after the parameter list, for example:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> void fireAndForget(string message) oneway;
+# ^^^^ support.type.primitive.avro
+#      ^^^^^^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                   ^ meta.function
+^ void fireAndForget(string message) oneway;
+#                    ^^^^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+#                          ^ meta.function meta.function.parameters.avro meta.function.param
+#                           ^^^^^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+^ void fireAndForget(string message) oneway;
+#                                  ^ meta.function
+#                                    ^^^^^^ keyword.other.avro
+>
+>
+> int request(
+# ^^^ support.type.primitive.avro
+#     ^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#            ^ meta.function
+>   int count, // number requested
+# ^^ meta.function meta.function.parameters.avro meta.function.param
+#   ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+#      ^ meta.function meta.function.parameters.avro meta.function.param
+^   int count, // number requested
+#       ^^^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#            ^ meta.function meta.function.parameters.avro meta.function.param
+#             ^ meta.function meta.function.parameters.avro meta.function.param
+^   int count, // number requested
+#              ^^ meta.function meta.function.parameters.avro meta.function.param comment.line.double-slash.avro punctuation.definition.comment.avro
+#                ^^^^^^^^^^^^^^^^^ meta.function meta.function.parameters.avro meta.function.param comment.line.double-slash.avro
+>   int bar = 0
+# ^^ meta.function meta.function.parameters.avro meta.function.param
+#   ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+#      ^ meta.function meta.function.parameters.avro meta.function.param
+^   int bar = 0
+#       ^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#          ^ meta.function meta.function.parameters.avro meta.function.param
+#           ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+^   int bar = 0
+#            ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+#             ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro constant.numeric.avro
+> ) throws BadRequet, Kaboom;
+# ^ meta.function
+#   ^^^^^^ meta.throws keyword.control.avro
+#         ^ meta.throws
+^ ) throws BadRequet, Kaboom;
+#          ^^^^^^^^^ meta.throws entity.name.type.avro
+#                   ^^ meta.throws
+#                     ^^^^^^ meta.throws entity.name.type.avro
+>
+> void `error`() throws Kaboom;
+# ^^^^ support.type.primitive.avro
+#       ^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#            ^ meta.function meta.function.name.avro
+^ void `error`() throws Kaboom;
+#             ^ meta.function
+#              ^ meta.function
+#                ^^^^^^ meta.throws keyword.control.avro
+^ void `error`() throws Kaboom;
+#                      ^ meta.throws
+#                       ^^^^^^ meta.throws entity.name.type.avro
+>
+> void run();
+# ^^^^ support.type.primitive.avro
+#      ^^^ meta.function meta.function.name.avro entity.name.function.avro
+#         ^ meta.function
+^ void run();
+#          ^ meta.function
+>
+> Card nextCard();
+# ^^^^ entity.name.type
+#      ^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#              ^ meta.function
+^ Card nextCard();
+#               ^ meta.function
+>
+>
+> record Nested {
+# ^^^^^^ keyword.struct.record.avro
+#        ^^^^^^ entity.name.type.avro
+>   array<array<int>> arrays;
+# ^^ meta.record.avro
+#   ^^^^^ meta.record.avro meta.field meta.field.base.avro storage.type.collection.avro
+#        ^ meta.record.avro meta.field meta.field.base.avro
+^   array<array<int>> arrays;
+#         ^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro storage.type.collection.avro
+#              ^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro
+#               ^^^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro meta.type.collection.avro support.type.primitive.avro
+^   array<array<int>> arrays;
+#                  ^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro
+#                   ^ meta.record.avro meta.field meta.field.base.avro
+#                    ^ meta.record.avro meta.field meta.field.base.avro
+^   array<array<int>> arrays;
+#                     ^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                           ^ meta.record.avro meta.field
+> }
+>
+>
+> // Other Language Features
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // Comments
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^ comment.line.double-slash.avro
+> // All Java-style comments are supported within a Avro IDL file. Any text following // on a line is ignored, as is any text between /* and */, possibly spanning multiple lines.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // Comments that begin with /** are used as the documentation string for the type or field definition that follows the comment.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // Escaping Identifiers
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // Occasionally, one will need to use a reserved language keyword as an identifier. In order to do so, backticks (`) may be used to escape the identifier. For example, to define a message with the literal name error, you may write:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> void `error`();
+# ^^^^ support.type.primitive.avro
+#       ^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#            ^ meta.function meta.function.name.avro
+^ void `error`();
+#             ^ meta.function
+#              ^ meta.function
+>
+> // This syntax is allowed anywhere an identifier is expected.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // Annotations for Ordering and Namespaces
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // Java-style annotations may be used to add additional properties to types and fields throughout Avro IDL.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // For example, to specify the sort order of a field within a record, one may use the @order annotation before the field name as follows:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> record MyRecord {
+# ^^^^^^ keyword.struct.record.avro
+#        ^^^^^^^^ entity.name.type.avro
+>   string @order("ascending") myAscendingSortField;
+# ^^ meta.record.avro
+#   ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#         ^ meta.record.avro meta.field meta.field.base.avro
+^   string @order("ascending") myAscendingSortField;
+#          ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.name.avro keyword.control.avro
+#                ^ meta.record.avro meta.field meta.field.base.avro meta.decorator
+#                 ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^   string @order("ascending") myAscendingSortField;
+#                  ^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                           ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                            ^ meta.record.avro meta.field meta.field.base.avro meta.decorator
+^   string @order("ascending") myAscendingSortField;
+#                             ^ meta.record.avro meta.field meta.field.base.avro
+#                              ^^^^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                                  ^ meta.record.avro meta.field
+>   string @order("descending")  myDescendingField;
+# ^^ meta.record.avro
+#   ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#         ^ meta.record.avro meta.field meta.field.base.avro
+^   string @order("descending")  myDescendingField;
+#          ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.name.avro keyword.control.avro
+#                ^ meta.record.avro meta.field meta.field.base.avro meta.decorator
+#                 ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^   string @order("descending")  myDescendingField;
+#                  ^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                            ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                             ^ meta.record.avro meta.field meta.field.base.avro meta.decorator
+^   string @order("descending")  myDescendingField;
+#                              ^^ meta.record.avro meta.field meta.field.base.avro
+#                                ^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                                 ^ meta.record.avro meta.field
+>   string @order("ignore") myIgnoredField;
+# ^^ meta.record.avro
+#   ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#         ^ meta.record.avro meta.field meta.field.base.avro
+^   string @order("ignore") myIgnoredField;
+#          ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.name.avro keyword.control.avro
+#                ^ meta.record.avro meta.field meta.field.base.avro meta.decorator
+#                 ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^   string @order("ignore") myIgnoredField;
+#                  ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                        ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                         ^ meta.record.avro meta.field meta.field.base.avro meta.decorator
+^   string @order("ignore") myIgnoredField;
+#                          ^ meta.record.avro meta.field meta.field.base.avro
+#                           ^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                         ^ meta.record.avro meta.field
+> }
+>
+> // A field's type may also be preceded by annotations, e.g.:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> record MyRecord {
+# ^^^^^^ keyword.struct.record.avro
+#        ^^^^^^^^ entity.name.type.avro
+>   @java-class("java.util.ArrayList") array<string> myStrings;
+# ^^ meta.record.avro
+#   ^^^^^^^^^^^ meta.record.avro meta.field meta.decorator meta.decorator.name.avro entity.name.tag.avro
+#              ^ meta.record.avro meta.field meta.decorator
+^   @java-class("java.util.ArrayList") array<string> myStrings;
+#               ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#                ^^^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                   ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+^   @java-class("java.util.ArrayList") array<string> myStrings;
+#                                    ^ meta.record.avro meta.field meta.decorator
+#                                     ^ meta.record.avro meta.field
+#                                      ^^^^^ meta.record.avro meta.field meta.field.base.avro storage.type.collection.avro
+^   @java-class("java.util.ArrayList") array<string> myStrings;
+#                                           ^ meta.record.avro meta.field meta.field.base.avro
+#                                            ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro support.type.primitive.avro
+#                                                  ^ meta.record.avro meta.field meta.field.base.avro
+^   @java-class("java.util.ArrayList") array<string> myStrings;
+#                                                   ^ meta.record.avro meta.field meta.field.base.avro
+#                                                    ^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                                             ^ meta.record.avro meta.field
+> }
+>
+> // This can be used to support java classes that can be serialized/deserialized via their toString/String constructor, e.g.:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> record MyRecord {
+# ^^^^^^ keyword.struct.record.avro
+#        ^^^^^^^^ entity.name.type.avro
+>   @java-class("java.math.BigDecimal") string value;
+# ^^ meta.record.avro
+#   ^^^^^^^^^^^ meta.record.avro meta.field meta.decorator meta.decorator.name.avro entity.name.tag.avro
+#              ^ meta.record.avro meta.field meta.decorator
+^   @java-class("java.math.BigDecimal") string value;
+#               ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#                ^^^^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                    ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+^   @java-class("java.math.BigDecimal") string value;
+#                                     ^ meta.record.avro meta.field meta.decorator
+#                                      ^ meta.record.avro meta.field
+#                                       ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+^   @java-class("java.math.BigDecimal") string value;
+#                                             ^ meta.record.avro meta.field meta.field.base.avro
+#                                              ^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                                   ^ meta.record.avro meta.field
+>   @java-key-class("java.io.File") map<string> fileStates;
+# ^^ meta.record.avro
+#   ^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.decorator meta.decorator.name.avro entity.name.tag.avro
+#                  ^ meta.record.avro meta.field meta.decorator
+^   @java-key-class("java.io.File") map<string> fileStates;
+#                   ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#                    ^^^^^^^^^^^^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+^   @java-key-class("java.io.File") map<string> fileStates;
+#                                 ^ meta.record.avro meta.field meta.decorator
+#                                  ^ meta.record.avro meta.field
+#                                   ^^^ meta.record.avro meta.field meta.field.base.avro storage.type.collection.avro
+^   @java-key-class("java.io.File") map<string> fileStates;
+#                                      ^ meta.record.avro meta.field meta.field.base.avro
+#                                       ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro support.type.primitive.avro
+#                                             ^ meta.record.avro meta.field meta.field.base.avro
+^   @java-key-class("java.io.File") map<string> fileStates;
+#                                              ^ meta.record.avro meta.field meta.field.base.avro
+#                                               ^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                                         ^ meta.record.avro meta.field
+>   array<@java-class("java.math.BigDecimal") string> weights;
+# ^^ meta.record.avro
+#   ^^^^^ meta.record.avro meta.field meta.field.base.avro storage.type.collection.avro
+#        ^ meta.record.avro meta.field meta.field.base.avro
+^   array<@java-class("java.math.BigDecimal") string> weights;
+#         ^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro meta.decorator meta.decorator.name.avro entity.name.tag.avro
+#                    ^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro meta.decorator
+#                     ^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^   array<@java-class("java.math.BigDecimal") string> weights;
+#                      ^^^^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                          ^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                           ^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro meta.decorator
+^   array<@java-class("java.math.BigDecimal") string> weights;
+#                                            ^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro
+#                                             ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro support.type.primitive.avro
+#                                                   ^ meta.record.avro meta.field meta.field.base.avro
+^   array<@java-class("java.math.BigDecimal") string> weights;
+#                                                    ^ meta.record.avro meta.field meta.field.base.avro
+#                                                     ^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                                            ^ meta.record.avro meta.field
+> }
+>
+> // Similarly, a @namespace annotation may be used to modify the namespace when defining a named schema. For example:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> @namespace("org.apache.avro.firstNamespace")
+# ^^^^^^^^^^ meta.decorator meta.decorator.name.avro keyword.control.avro
+#           ^ meta.decorator
+#            ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+^ @namespace("org.apache.avro.firstNamespace")
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                           ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                            ^ meta.decorator
+> protocol MyProto {
+# ^^^^^^^^ keyword.struct.avro
+#          ^^^^^^^ entity.name.type.avro
+>   @namespace("org.apache.avro.someOtherNamespace")
+#   ^^^^^^^^^^ meta.decorator meta.decorator.name.avro keyword.control.avro
+#             ^ meta.decorator
+#              ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+^   @namespace("org.apache.avro.someOtherNamespace")
+#               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                                 ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                                  ^ meta.decorator
+>   record Foo {}
+#   ^^^^^^ keyword.struct.record.avro
+#          ^^^ entity.name.type.avro
+>
+>   record Bar {}
+#   ^^^^^^ keyword.struct.record.avro
+#          ^^^ entity.name.type.avro
+> }
+>
+> // will define a protocol in the firstNamespace namespace. The record Foo will be defined in someOtherNamespace and Bar will be defined in firstNamespace as it inherits its default from its container.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // Type and field aliases are specified with the @aliases annotation as follows:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> @aliases(["org.old.OldRecord", "org.ancient.AncientRecord"])
+# ^^^^^^^^ meta.decorator meta.decorator.name.avro keyword.control.avro
+#         ^ meta.decorator
+#          ^ meta.decorator meta.decorator.avro
+^ @aliases(["org.old.OldRecord", "org.ancient.AncientRecord"])
+#           ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#            ^^^^^^^^^^^^^^^^^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                             ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+^ @aliases(["org.old.OldRecord", "org.ancient.AncientRecord"])
+#                              ^^ meta.decorator meta.decorator.avro
+#                                ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                 ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.decorator meta.decorator.avro string.quoted.double.avro
+^ @aliases(["org.old.OldRecord", "org.ancient.AncientRecord"])
+#                                                          ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                                           ^ meta.decorator meta.decorator.avro
+#                                                            ^ meta.decorator
+> record MyRecord {
+# ^^^^^^ keyword.struct.record.avro
+#        ^^^^^^^^ entity.name.type.avro
+>   string @aliases(["oldField", "ancientField"]) myNewField;
+# ^^ meta.record.avro
+#   ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#         ^ meta.record.avro meta.field meta.field.base.avro
+^   string @aliases(["oldField", "ancientField"]) myNewField;
+#          ^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.name.avro keyword.control.avro
+#                  ^ meta.record.avro meta.field meta.field.base.avro meta.decorator
+#                   ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro
+^   string @aliases(["oldField", "ancientField"]) myNewField;
+#                    ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                     ^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                             ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^   string @aliases(["oldField", "ancientField"]) myNewField;
+#                              ^^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro
+#                                ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                 ^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^   string @aliases(["oldField", "ancientField"]) myNewField;
+#                                             ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                              ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro
+#                                               ^ meta.record.avro meta.field meta.field.base.avro meta.decorator
+^   string @aliases(["oldField", "ancientField"]) myNewField;
+#                                                ^ meta.record.avro meta.field meta.field.base.avro
+#                                                 ^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                                           ^ meta.record.avro meta.field
+> }
+>
+> // Some annotations like those listed above are handled specially. All other annotations are added as properties to the protocol, message, schema or field.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> // Complete Example
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+> // The following is a complete example of a Avro IDL file that shows most of the above features:
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> /**
+# ^^ comment.block.avro punctuation.definition.comment.avro
+#   ^ comment.block.avro
+>  * An example protocol in Avro IDL
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  */
+# ^ comment.block.avro
+#  ^^ comment.block.avro punctuation.definition.comment.avro
+> @namespace("org.apache.avro.test")
+# ^^^^^^^^^^ meta.decorator meta.decorator.name.avro keyword.control.avro
+#           ^ meta.decorator
+#            ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+^ @namespace("org.apache.avro.test")
+#             ^^^^^^^^^^^^^^^^^^^^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                 ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                  ^ meta.decorator
+> protocol Simple {
+# ^^^^^^^^ keyword.struct.avro
+#          ^^^^^^ entity.name.type.avro
+>
+>   @aliases(["org.foo.KindOf"])
+#   ^^^^^^^^ meta.decorator meta.decorator.name.avro keyword.control.avro
+#           ^ meta.decorator
+#            ^ meta.decorator meta.decorator.avro
+^   @aliases(["org.foo.KindOf"])
+#             ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#              ^^^^^^^^^^^^^^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                            ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+^   @aliases(["org.foo.KindOf"])
+#                             ^ meta.decorator meta.decorator.avro
+#                              ^ meta.decorator
+>   enum Kind {
+#   ^^^^ keyword.struct.enum.avro
+#        ^^^^ entity.name.type.avro
+>     FOO,
+# ^^^^ meta.enum.declaration.avro
+#     ^^^ meta.enum.declaration.avro variable.other.enummember.avro
+#        ^ meta.enum.declaration.avro
+>     BAR, // the bar enum value
+# ^^^^ meta.enum.declaration.avro
+#     ^^^ meta.enum.declaration.avro variable.other.enummember.avro
+#        ^^ meta.enum.declaration.avro
+^     BAR, // the bar enum value
+#          ^^ meta.enum.declaration.avro comment.line.double-slash.avro punctuation.definition.comment.avro
+#            ^^^^^^^^^^^^^^^^^^^ meta.enum.declaration.avro comment.line.double-slash.avro
+>     BAZ
+# ^^^^ meta.enum.declaration.avro
+#     ^^^ meta.enum.declaration.avro variable.other.enummember.avro
+>   }
+# ^^ meta.enum.declaration.avro
+>
+>   fixed MD5(16);
+#   ^^^^^ support.type.logical.avro
+#        ^ meta.fixed.avro
+#         ^^^ meta.fixed.avro entity.name.type.avro
+^   fixed MD5(16);
+#             ^^ meta.fixed.length constant.numeric.avro
+>
+>   record TestRecord {
+#   ^^^^^^ keyword.struct.record.avro
+#          ^^^^^^^^^^ entity.name.type.avro
+>     @order("ignore")
+# ^^^^ meta.record.avro
+#     ^^^^^^ meta.record.avro meta.field meta.decorator meta.decorator.name.avro keyword.control.avro
+#           ^ meta.record.avro meta.field meta.decorator
+^     @order("ignore")
+#            ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#             ^^^^^^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#                   ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+^     @order("ignore")
+#                    ^ meta.record.avro meta.field meta.decorator
+>     string name;
+# ^^^^ meta.record.avro meta.field
+#     ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#           ^ meta.record.avro meta.field meta.field.base.avro
+^     string name;
+#            ^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                ^ meta.record.avro meta.field
+>
+>     @order("descending")
+# ^^^^ meta.record.avro
+#     ^^^^^^ meta.record.avro meta.field meta.decorator meta.decorator.name.avro keyword.control.avro
+#           ^ meta.record.avro meta.field meta.decorator
+^     @order("descending")
+#            ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#             ^^^^^^^^^^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#                       ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+^     @order("descending")
+#                        ^ meta.record.avro meta.field meta.decorator
+>     Kind kind;
+# ^^^^ meta.record.avro meta.field
+#     ^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#         ^ meta.record.avro meta.field meta.field.user.avro
+^     Kind kind;
+#          ^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#              ^ meta.record.avro meta.field
+>
+>     MD5 hash;
+# ^^^^ meta.record.avro
+#     ^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#        ^ meta.record.avro meta.field meta.field.user.avro
+^     MD5 hash;
+#         ^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#             ^ meta.record.avro meta.field
+>
+>     union { MD5, null} @aliases(["hash"]) nullableHash;
+# ^^^^ meta.record.avro
+#     ^^^^^ meta.record.avro meta.field meta.field.base.avro keyword.struct.union.avro
+#          ^^ meta.record.avro meta.field meta.field.base.avro
+^     union { MD5, null} @aliases(["hash"]) nullableHash;
+#            ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#             ^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro entity.name.type
+#                ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+^     union { MD5, null} @aliases(["hash"]) nullableHash;
+#                  ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#                      ^ meta.record.avro meta.field meta.field.base.avro
+#                       ^ meta.record.avro meta.field meta.field.base.avro
+^     union { MD5, null} @aliases(["hash"]) nullableHash;
+#                        ^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.name.avro keyword.control.avro
+#                                ^ meta.record.avro meta.field meta.field.base.avro meta.decorator
+#                                 ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro
+^     union { MD5, null} @aliases(["hash"]) nullableHash;
+#                                  ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                   ^^^^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                       ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^     union { MD5, null} @aliases(["hash"]) nullableHash;
+#                                        ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro
+#                                         ^ meta.record.avro meta.field meta.field.base.avro meta.decorator
+#                                          ^ meta.record.avro meta.field meta.field.base.avro
+^     union { MD5, null} @aliases(["hash"]) nullableHash;
+#                                           ^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                                       ^ meta.record.avro meta.field
+>
+>     array<long> arrayOfLongs;
+# ^^^^ meta.record.avro
+#     ^^^^^ meta.record.avro meta.field meta.field.base.avro storage.type.collection.avro
+#          ^ meta.record.avro meta.field meta.field.base.avro
+^     array<long> arrayOfLongs;
+#           ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro support.type.primitive.avro
+#               ^ meta.record.avro meta.field meta.field.base.avro
+#                ^ meta.record.avro meta.field meta.field.base.avro
+^     array<long> arrayOfLongs;
+#                 ^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                             ^ meta.record.avro meta.field
+>   }
+# ^^ meta.record.avro
+>
+>   error TestError {
+#   ^^^^^ keyword.struct.error.avro
+#         ^^^^^^^^^ entity.name.type.avro
+>     string message;
+# ^^^^ meta.error.avro
+#     ^^^^^^ meta.error.avro meta.field meta.field.base.avro support.type.primitive.avro
+#           ^ meta.error.avro meta.field meta.field.base.avro
+^     string message;
+#            ^^^^^^^ meta.error.avro meta.field meta.field.base.avro variable.name.avro
+#                   ^ meta.error.avro meta.field
+>   }
+# ^^ meta.error.avro
+>
+>   string hello(string greeting);
+#   ^^^^^^ support.type.primitive.avro
+#          ^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#               ^ meta.function
+^   string hello(string greeting);
+#                ^^^^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+#                      ^ meta.function meta.function.parameters.avro meta.function.param
+#                       ^^^^^^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+^   string hello(string greeting);
+#                               ^ meta.function
+>   TestRecord echo(TestRecord `record`);
+#   ^^^^^^^^^^ entity.name.type
+#              ^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                  ^ meta.function
+^   TestRecord echo(TestRecord `record`);
+#                   ^^^^^^^^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type entity.name.type
+#                             ^ meta.function meta.function.parameters.avro meta.function.param
+#                              ^ meta.function meta.function.parameters.avro meta.function.param variable.name.escape.avro
+^   TestRecord echo(TestRecord `record`);
+#                               ^^^^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#                                     ^ meta.function meta.function.parameters.avro meta.function.param variable.name.escape.avro
+#                                      ^ meta.function
+>   int add(int arg1, int arg2);
+#   ^^^ support.type.primitive.avro
+#       ^^^ meta.function meta.function.name.avro entity.name.function.avro
+#          ^ meta.function
+^   int add(int arg1, int arg2);
+#           ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+#              ^ meta.function meta.function.parameters.avro meta.function.param
+#               ^^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+^   int add(int arg1, int arg2);
+#                   ^ meta.function meta.function.parameters.avro meta.function.param
+#                    ^ meta.function meta.function.parameters.avro meta.function.param
+#                     ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+^   int add(int arg1, int arg2);
+#                        ^ meta.function meta.function.parameters.avro meta.function.param
+#                         ^^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#                             ^ meta.function
+>   bytes echoBytes(bytes data);
+#   ^^^^^ support.type.primitive.avro
+#         ^^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                  ^ meta.function
+^   bytes echoBytes(bytes data);
+#                   ^^^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+#                        ^ meta.function meta.function.parameters.avro meta.function.param
+#                         ^^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+^   bytes echoBytes(bytes data);
+#                             ^ meta.function
+>   void `error`() throws TestError;
+#   ^^^^ support.type.primitive.avro
+#         ^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#              ^ meta.function meta.function.name.avro
+^   void `error`() throws TestError;
+#               ^ meta.function
+#                ^ meta.function
+#                  ^^^^^^ meta.throws keyword.control.avro
+^   void `error`() throws TestError;
+#                        ^ meta.throws
+#                         ^^^^^^^^^ meta.throws entity.name.type.avro
+>   void ping() oneway;
+#   ^^^^ support.type.primitive.avro
+#        ^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#            ^ meta.function
+^   void ping() oneway;
+#             ^ meta.function
+#               ^^^^^^ keyword.other.avro
+> }
+>
+>
+> //
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+>
+> error BadRequest{
+# ^^^^^ keyword.struct.error.avro
+#       ^^^^^^^^^^ entity.name.type.avro
+>   string message;
+# ^^ meta.error.avro
+#   ^^^^^^ meta.error.avro meta.field meta.field.base.avro support.type.primitive.avro
+#         ^ meta.error.avro meta.field meta.field.base.avro
+^   string message;
+#          ^^^^^^^ meta.error.avro meta.field meta.field.base.avro variable.name.avro
+#                 ^ meta.error.avro meta.field
+>   union {null, int} code;
+# ^^ meta.error.avro
+#   ^^^^^ meta.error.avro meta.field meta.field.base.avro keyword.struct.union.avro
+#        ^^ meta.error.avro meta.field meta.field.base.avro
+^   union {null, int} code;
+#          ^^^^ meta.error.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#              ^^ meta.error.avro meta.field meta.field.base.avro meta.type.union.avro
+#                ^^^ meta.error.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+^   union {null, int} code;
+#                   ^ meta.error.avro meta.field meta.field.base.avro
+#                    ^ meta.error.avro meta.field meta.field.base.avro
+#                     ^^^^ meta.error.avro meta.field meta.field.base.avro variable.name.avro
+^   union {null, int} code;
+#                         ^ meta.error.avro meta.field
+> }
+>
+> @inherits("MyParentData")
+# ^^^^^^^^^ meta.decorator meta.decorator.name.avro entity.name.tag.avro
+#          ^ meta.decorator
+#           ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+^ @inherits("MyParentData")
+#            ^^^^^^^^^^^^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                        ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                         ^ meta.decorator
+> record MyData {
+# ^^^^^^ keyword.struct.record.avro
+#        ^^^^^^ entity.name.type.avro
+>   int length;
+# ^^ meta.record.avro
+#   ^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#      ^ meta.record.avro meta.field meta.field.base.avro
+^   int length;
+#       ^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#             ^ meta.record.avro meta.field
+> }
+>
+> MyData requestMyData(
+# ^^^^^^ entity.name.type
+#        ^^^^^^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                     ^ meta.function
+>   int key // primary key to the data
+# ^^ meta.function meta.function.parameters.avro meta.function.param
+#   ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+#      ^ meta.function meta.function.parameters.avro meta.function.param
+^   int key // primary key to the data
+#       ^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#          ^ meta.function meta.function.parameters.avro meta.function.param
+#           ^^ meta.function meta.function.parameters.avro meta.function.param comment.line.double-slash.avro punctuation.definition.comment.avro
+^   int key // primary key to the data
+#             ^^^^^^^^^^^^^^^^^^^^^^^^ meta.function meta.function.parameters.avro meta.function.param comment.line.double-slash.avro
+> ) throws BadRequest;
+# ^ meta.function
+#   ^^^^^^ meta.throws keyword.control.avro
+#         ^ meta.throws
+^ ) throws BadRequest;
+#          ^^^^^^^^^^ meta.throws entity.name.type.avro
+>
+> error MyError {
+# ^^^^^ keyword.struct.error.avro
+#       ^^^^^^^ entity.name.type.avro
+>   int fieldName;
+# ^^ meta.error.avro
+#   ^^^ meta.error.avro meta.field meta.field.base.avro support.type.primitive.avro
+#      ^ meta.error.avro meta.field meta.field.base.avro
+^   int fieldName;
+#       ^^^^^^^^^ meta.error.avro meta.field meta.field.base.avro variable.name.avro
+#                ^ meta.error.avro meta.field
+>   decimal(9,0) fieldName;
+# ^^ meta.error.avro
+#   ^^^^^^^ meta.error.avro meta.field meta.field.base.avro support.type.logical.avro
+#          ^ meta.error.avro meta.field meta.field.base.avro
+^   decimal(9,0) fieldName;
+#           ^ meta.error.avro meta.field meta.field.base.avro meta.decimal.length constant.numeric.avro
+#            ^ meta.error.avro meta.field meta.field.base.avro meta.decimal.length
+#             ^ meta.error.avro meta.field meta.field.base.avro meta.decimal.length constant.numeric.avro
+^   decimal(9,0) fieldName;
+#              ^ meta.error.avro meta.field meta.field.base.avro
+#               ^ meta.error.avro meta.field meta.field.base.avro meta.decimal.avro
+#                ^^^^^^^^^ meta.error.avro meta.field meta.field.base.avro meta.decimal.avro variable.name.avro
+^   decimal(9,0) fieldName;
+#                         ^ meta.error.avro meta.field
+>   uuid fieldName;
+# ^^ meta.error.avro
+#   ^^^^ meta.error.avro meta.field meta.field.user.avro entity.name.type.avro
+#       ^ meta.error.avro meta.field meta.field.user.avro
+^   uuid fieldName;
+#        ^^^^^^^^^ meta.error.avro meta.field meta.field.user.avro variable.name.avro
+#                 ^ meta.error.avro meta.field
+>   string fieldName;
+# ^^ meta.error.avro
+#   ^^^^^^ meta.error.avro meta.field meta.field.base.avro support.type.primitive.avro
+#         ^ meta.error.avro meta.field meta.field.base.avro
+^   string fieldName;
+#          ^^^^^^^^^ meta.error.avro meta.field meta.field.base.avro variable.name.avro
+#                   ^ meta.error.avro meta.field
+> }
+>
+> void functionName();
+# ^^^^ support.type.primitive.avro
+#      ^^^^^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                  ^ meta.function
+^ void functionName();
+#                   ^ meta.function
+>
+> protocol MyProtocol {
+# ^^^^^^^^ keyword.struct.avro
+#          ^^^^^^^^^^ entity.name.type.avro
+>   fixed MD5(16);
+#   ^^^^^ support.type.logical.avro
+#        ^ meta.fixed.avro
+#         ^^^ meta.fixed.avro entity.name.type.avro
+^   fixed MD5(16);
+#             ^^ meta.fixed.length constant.numeric.avro
+>
+>   void functionName() throws Error;
+#   ^^^^ support.type.primitive.avro
+#        ^^^^^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                    ^ meta.function
+^   void functionName() throws Error;
+#                     ^ meta.function
+#                       ^^^^^^ meta.throws keyword.control.avro
+#                             ^ meta.throws
+^   void functionName() throws Error;
+#                              ^^^^^ meta.throws entity.name.type.avro
+> }
+>
+> // cspell:words CORBA avpr avdl avsc
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro

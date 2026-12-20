@@ -1,0 +1,273 @@
+---
+source: http.avdl
+grammar: source.avro
+---
+> /**
+# ^^ comment.block.avro punctuation.definition.comment.avro
+#   ^ comment.block.avro
+>  * Licensed to the Apache Software Foundation (ASF) under one
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  * or more contributor license agreements.  See the NOTICE file
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  * distributed with this work for additional information
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  * regarding copyright ownership.  The ASF licenses this file
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  * to you under the Apache License, Version 2.0 (the
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  * "License"); you may not use this file except in compliance
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  * with the License.  You may obtain a copy of the License at
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  *
+# ^^ comment.block.avro
+>  *     http://www.apache.org/licenses/LICENSE-2.0
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  *
+# ^^ comment.block.avro
+>  * Unless required by applicable law or agreed to in writing, software
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  * distributed under the License is distributed on an "AS IS" BASIS,
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  * See the License for the specific language governing permissions and
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  * limitations under the License.
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+>  */
+# ^ comment.block.avro
+#  ^^ comment.block.avro punctuation.definition.comment.avro
+>
+> /** NOTE: This structure was inspired by HTTP and deliberately skewed to get the effects that needed testing */
+# ^^ comment.block.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.avro
+#                                                                                                              ^^ comment.block.avro punctuation.definition.comment.avro
+>
+> @namespace("org.apache.avro.test.http")
+# ^^^^^^^^^^ meta.decorator meta.decorator.name.avro keyword.control.avro
+#           ^ meta.decorator
+#            ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+^ @namespace("org.apache.avro.test.http")
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                      ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                       ^ meta.decorator
+> protocol Http {
+# ^^^^^^^^ keyword.struct.avro
+#          ^^^^ entity.name.type.avro
+>
+>     enum NetworkType {
+#     ^^^^ keyword.struct.enum.avro
+#          ^^^^^^^^^^^ entity.name.type.avro
+>         IPv4,
+# ^^^^^^^^ meta.enum.declaration.avro
+#         ^^^^ meta.enum.declaration.avro variable.other.enummember.avro
+#             ^ meta.enum.declaration.avro
+>         IPv6
+# ^^^^^^^^ meta.enum.declaration.avro
+#         ^^^^ meta.enum.declaration.avro variable.other.enummember.avro
+>     }
+# ^^^^ meta.enum.declaration.avro
+>
+>     record NetworkConnection {
+#     ^^^^^^ keyword.struct.record.avro
+#            ^^^^^^^^^^^^^^^^^ entity.name.type.avro
+>         NetworkType networkType;
+# ^^^^^^^^ meta.record.avro
+#         ^^^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#                    ^ meta.record.avro meta.field meta.field.user.avro
+^         NetworkType networkType;
+#                     ^^^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                                ^ meta.record.avro meta.field
+>         string      networkAddress;
+# ^^^^^^^^ meta.record.avro
+#         ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#               ^^^^^^ meta.record.avro meta.field meta.field.base.avro
+^         string      networkAddress;
+#                     ^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                   ^ meta.record.avro meta.field
+>     }
+# ^^^^ meta.record.avro
+>
+>     record UserAgent {
+#     ^^^^^^ keyword.struct.record.avro
+#            ^^^^^^^^^ entity.name.type.avro
+>         union { null, string } id = null;
+# ^^^^^^^^ meta.record.avro
+#         ^^^^^ meta.record.avro meta.field meta.field.base.avro keyword.struct.union.avro
+#              ^^ meta.record.avro meta.field meta.field.base.avro
+^         union { null, string } id = null;
+#                ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                 ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#                     ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+^         union { null, string } id = null;
+#                       ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#                             ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                              ^ meta.record.avro meta.field meta.field.base.avro
+^         union { null, string } id = null;
+#                               ^ meta.record.avro meta.field meta.field.base.avro
+#                                ^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                  ^ meta.record.avro meta.field meta.field.base.avro
+^         union { null, string } id = null;
+#                                   ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                    ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                     ^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.language.avro
+^         union { null, string } id = null;
+#                                         ^ meta.record.avro meta.field
+>         string                      useragent;
+# ^^^^^^^^ meta.record.avro
+#         ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#               ^^^^^^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro
+^         string                      useragent;
+#                                     ^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                              ^ meta.record.avro meta.field
+>     }
+# ^^^^ meta.record.avro
+>
+>     enum HttpMethod {
+#     ^^^^ keyword.struct.enum.avro
+#          ^^^^^^^^^^ entity.name.type.avro
+>         GET,
+# ^^^^^^^^ meta.enum.declaration.avro
+#         ^^^ meta.enum.declaration.avro variable.other.enummember.avro
+#            ^ meta.enum.declaration.avro
+>         POST
+# ^^^^^^^^ meta.enum.declaration.avro
+#         ^^^^ meta.enum.declaration.avro variable.other.enummember.avro
+>     }
+# ^^^^ meta.enum.declaration.avro
+>
+>     record QueryParameter {
+#     ^^^^^^ keyword.struct.record.avro
+#            ^^^^^^^^^^^^^^ entity.name.type.avro
+>         string                  name;
+# ^^^^^^^^ meta.record.avro
+#         ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#               ^^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro
+^         string                  name;
+#                                 ^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                     ^ meta.record.avro meta.field
+>         union { null, string }  value; // Sometimes there is no value.
+# ^^^^^^^^ meta.record.avro
+#         ^^^^^ meta.record.avro meta.field meta.field.base.avro keyword.struct.union.avro
+#              ^^ meta.record.avro meta.field meta.field.base.avro
+^         union { null, string }  value; // Sometimes there is no value.
+#                ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                 ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#                     ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+^         union { null, string }  value; // Sometimes there is no value.
+#                       ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#                             ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                              ^ meta.record.avro meta.field meta.field.base.avro
+^         union { null, string }  value; // Sometimes there is no value.
+#                               ^^ meta.record.avro meta.field meta.field.base.avro
+#                                 ^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                      ^ meta.record.avro meta.field
+^         union { null, string }  value; // Sometimes there is no value.
+#                                       ^ meta.record.avro
+#                                        ^^ meta.record.avro comment.line.double-slash.avro punctuation.definition.comment.avro
+#                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.record.avro comment.line.double-slash.avro
+>     }
+# ^^^^ meta.record.avro
+>
+>     record HttpURI {
+#     ^^^^^^ keyword.struct.record.avro
+#            ^^^^^^^ entity.name.type.avro
+>         HttpMethod method;
+# ^^^^^^^^ meta.record.avro
+#         ^^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#                   ^ meta.record.avro meta.field meta.field.user.avro
+^         HttpMethod method;
+#                    ^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                          ^ meta.record.avro meta.field
+>         string                path;
+# ^^^^^^^^ meta.record.avro
+#         ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#               ^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro
+^         string                path;
+#                               ^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                   ^ meta.record.avro meta.field
+>         array<QueryParameter> parameters = [];
+# ^^^^^^^^ meta.record.avro
+#         ^^^^^ meta.record.avro meta.field meta.field.base.avro storage.type.collection.avro
+#              ^ meta.record.avro meta.field meta.field.base.avro
+^         array<QueryParameter> parameters = [];
+#               ^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro entity.name.type
+#                             ^ meta.record.avro meta.field meta.field.base.avro
+#                              ^ meta.record.avro meta.field meta.field.base.avro
+^         array<QueryParameter> parameters = [];
+#                               ^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                         ^ meta.record.avro meta.field meta.field.base.avro
+#                                          ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^         array<QueryParameter> parameters = [];
+#                                           ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                            ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                             ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^         array<QueryParameter> parameters = [];
+#                                              ^ meta.record.avro meta.field
+>     }
+# ^^^^ meta.record.avro
+>
+>     record HttpRequest {
+#     ^^^^^^ keyword.struct.record.avro
+#            ^^^^^^^^^^^ entity.name.type.avro
+>         UserAgent         userAgent;
+# ^^^^^^^^ meta.record.avro
+#         ^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#                  ^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro
+^         UserAgent         userAgent;
+#                           ^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                                    ^ meta.record.avro meta.field
+>         HttpURI    URI;
+# ^^^^^^^^ meta.record.avro
+#         ^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#                ^^^^ meta.record.avro meta.field meta.field.user.avro
+^         HttpURI    URI;
+#                    ^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                       ^ meta.record.avro meta.field
+>     }
+# ^^^^ meta.record.avro
+>
+>     record Request {
+#     ^^^^^^ keyword.struct.record.avro
+#            ^^^^^^^ entity.name.type.avro
+>       long              timestamp;
+# ^^^^^^ meta.record.avro
+#       ^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#           ^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro
+^       long              timestamp;
+#                         ^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                  ^ meta.record.avro meta.field
+>       union { null, NetworkConnection } connection = null;
+# ^^^^^^ meta.record.avro
+#       ^^^^^ meta.record.avro meta.field meta.field.base.avro keyword.struct.union.avro
+#            ^^ meta.record.avro meta.field meta.field.base.avro
+^       union { null, NetworkConnection } connection = null;
+#              ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#               ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#                   ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+^       union { null, NetworkConnection } connection = null;
+#                     ^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro entity.name.type
+#                                      ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                                       ^ meta.record.avro meta.field meta.field.base.avro
+^       union { null, NetworkConnection } connection = null;
+#                                        ^ meta.record.avro meta.field meta.field.base.avro
+#                                         ^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                                   ^ meta.record.avro meta.field meta.field.base.avro
+^       union { null, NetworkConnection } connection = null;
+#                                                    ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                                     ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                                      ^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.language.avro
+^       union { null, NetworkConnection } connection = null;
+#                                                          ^ meta.record.avro meta.field
+>       HttpRequest       httpRequest;
+# ^^^^^^ meta.record.avro
+#       ^^^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#                  ^^^^^^^ meta.record.avro meta.field meta.field.user.avro
+^       HttpRequest       httpRequest;
+#                         ^^^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                                    ^ meta.record.avro meta.field
+>     }
+# ^^^^ meta.record.avro
+>
+> }
