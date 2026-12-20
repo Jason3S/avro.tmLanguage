@@ -8,7 +8,7 @@ The grammar colors full `.avdl` files. It also colors fragments, such as a singl
 
 ## Where it is used
 
-- **VS Code:** install the [Avro extension](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.avro). It includes this grammar, along with snippets.
+- **VS Code:** install the [Avro extension](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.avro). It includes this grammar and snippets, and opens `.avsc` and `.avpr` files as JSON with comments.
 - **GitHub:** this grammar highlights `.avdl` files and Markdown code blocks marked `avdl`, through [Linguist](https://github.com/github-linguist/linguist).
 
 To add Avro IDL to your own editor, extension, or website, use the npm package.
@@ -21,39 +21,12 @@ npm install avro.tmlanguage
 
 The package contains two files:
 
-| File                         | Purpose                                                                          |
-| ---------------------------- | -------------------------------------------------------------------------------- |
-| `avro.tmLanguage.json`       | TextMate grammar for Avro IDL, `.avdl`. The scope name is `source.avro`.         |
-| `avro-avsc-json-schema.json` | [JSON Schema](https://json-schema.org/) for checking Avro schema files, `.avsc`. |
+| File                         | Purpose                                                                                                        |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `avro.tmLanguage.json`       | TextMate grammar for Avro IDL, `.avdl`. The scope name is `source.avro`.                                       |
+| `avro-avsc-json-schema.json` | [JSON Schema](https://json-schema.org/) for Avro schema files, `.avsc`. It does not support logical types yet. |
 
-## Use the grammar
-
-### In a VS Code extension
-
-Copy `avro.tmLanguage.json` into your extension's `syntaxes` folder, then register it in the extension's `package.json`:
-
-```json
-{
-  "contributes": {
-    "languages": [
-      {
-        "id": "avro",
-        "aliases": ["Avro"],
-        "extensions": [".avdl"]
-      }
-    ],
-    "grammars": [
-      {
-        "language": "avro",
-        "scopeName": "source.avro",
-        "path": "./syntaxes/avro.tmLanguage.json"
-      }
-    ]
-  }
-}
-```
-
-### With Shiki
+## Example: Shiki
 
 [Shiki](https://shiki.style/) turns code into highlighted HTML:
 
@@ -70,24 +43,6 @@ const html = highlighter.codeToHtml("record User { string name; }", {
   lang: "avro",
   theme: "github-dark",
 });
-```
-
-## Check `.avsc` files in VS Code
-
-The JSON Schema reports mistakes in `.avsc` files as you type. With the npm package installed in your project, add this to `.vscode/settings.json`:
-
-```json
-{
-  "files.associations": {
-    "*.avsc": "json"
-  },
-  "json.schemas": [
-    {
-      "fileMatch": ["*.avsc"],
-      "url": "./node_modules/avro.tmlanguage/avro-avsc-json-schema.json"
-    }
-  ]
-}
 ```
 
 ## Contributing
