@@ -4,7 +4,7 @@ name: '🚀 Release Please'
 # Merging that PR creates the version tag and its GitHub Release, then publishes the package to npm.
 #
 # The trusted publisher on npm names this repo and this file. Renaming either one breaks
-# publishing until the settings there are updated.
+# publishing until the trusted publisher is replaced with one that has the new name.
 
 on:
   push:
