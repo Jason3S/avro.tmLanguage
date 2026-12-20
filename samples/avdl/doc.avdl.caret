@@ -461,27 +461,28 @@ grammar: source.avro
 #             ^ meta.record.avro meta.field meta.field.base.avro meta.decimal.length constant.numeric.avro
 ^   decimal(9,2) finishRatio;
 #              ^ meta.record.avro meta.field meta.field.base.avro
-#               ^ meta.record.avro meta.field meta.field.base.avro meta.decimal.avro
-#                ^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decimal.avro variable.name.avro
+#               ^ meta.record.avro meta.field meta.field.base.avro
+#                ^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
 ^   decimal(9,2) finishRatio;
 #                           ^ meta.record.avro meta.field
 >   fixed uuid(36) = "123e4567-e89b-12d3-a456-426614174000";
 # ^^ meta.record.avro
-#   ^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
-#        ^ meta.record.avro meta.field meta.field.user.avro
+#   ^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.logical.avro
+#        ^ meta.record.avro meta.field meta.field.base.avro
 ^   fixed uuid(36) = "123e4567-e89b-12d3-a456-426614174000";
-#         ^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
-#             ^ meta.record.avro meta.field meta.field.user.avro
-#              ^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#         ^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#             ^ meta.record.avro meta.field meta.field.base.avro
+#              ^^ meta.record.avro meta.field meta.field.base.avro constant.numeric.avro
 ^   fixed uuid(36) = "123e4567-e89b-12d3-a456-426614174000";
-#                ^^ meta.record.avro meta.field meta.field.user.avro
-#                  ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro
-#                   ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro
+#                ^ meta.record.avro meta.field meta.field.base.avro
+#                 ^ meta.record.avro meta.field meta.field.base.avro
+#                  ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
 ^   fixed uuid(36) = "123e4567-e89b-12d3-a456-426614174000";
-#                    ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro string.quoted.double.avro
-#                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro meta.default.avro string.quoted.double.avro
-#                                                         ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro string.quoted.double.avro
+#                   ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                    ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+#                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
 ^   fixed uuid(36) = "123e4567-e89b-12d3-a456-426614174000";
+#                                                         ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
 #                                                          ^ meta.record.avro meta.field
 >   string `error`;
 # ^^ meta.record.avro
@@ -1357,8 +1358,8 @@ grammar: source.avro
 #             ^ meta.error.avro meta.field meta.field.base.avro meta.decimal.length constant.numeric.avro
 ^   decimal(9,0) fieldName;
 #              ^ meta.error.avro meta.field meta.field.base.avro
-#               ^ meta.error.avro meta.field meta.field.base.avro meta.decimal.avro
-#                ^^^^^^^^^ meta.error.avro meta.field meta.field.base.avro meta.decimal.avro variable.name.avro
+#               ^ meta.error.avro meta.field meta.field.base.avro
+#                ^^^^^^^^^ meta.error.avro meta.field meta.field.base.avro variable.name.avro
 ^   decimal(9,0) fieldName;
 #                         ^ meta.error.avro meta.field
 >   uuid fieldName;

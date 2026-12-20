@@ -1,0 +1,893 @@
+---
+source: types-and-numbers.avdl
+grammar: source.avro
+---
+> protocol TypesAndNumbers {
+# ^^^^^^^^ keyword.struct.avro
+#          ^^^^^^^^^^^^^^^ entity.name.type.avro
+>   record TypeNames {
+#   ^^^^^^ keyword.struct.record.avro
+#          ^^^^^^^^^ entity.name.type.avro
+>     dateRange userType; // starts with a built-in type
+# ^^^^ meta.record.avro
+#     ^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#              ^ meta.record.avro meta.field meta.field.user.avro
+^     dateRange userType; // starts with a built-in type
+#               ^^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                       ^ meta.record.avro meta.field
+#                        ^ meta.record.avro
+^     dateRange userType; // starts with a built-in type
+#                         ^^ meta.record.avro comment.line.double-slash.avro punctuation.definition.comment.avro
+#                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.record.avro comment.line.double-slash.avro
+>     integer userType;
+# ^^^^ meta.record.avro
+#     ^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#            ^ meta.record.avro meta.field meta.field.user.avro
+^     integer userType;
+#             ^^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                     ^ meta.record.avro meta.field
+>     mapping userType;
+# ^^^^ meta.record.avro
+#     ^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#            ^ meta.record.avro meta.field meta.field.user.avro
+^     mapping userType;
+#             ^^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                     ^ meta.record.avro meta.field
+>     org.foo.Key qualified;
+# ^^^^ meta.record.avro
+#     ^^^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#                ^ meta.record.avro meta.field meta.field.user.avro
+^     org.foo.Key qualified;
+#                 ^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                          ^ meta.record.avro meta.field
+>     org.date.Key qualified;
+# ^^^^ meta.record.avro
+#     ^^^^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#                 ^ meta.record.avro meta.field meta.field.user.avro
+^     org.date.Key qualified;
+#                  ^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                           ^ meta.record.avro meta.field
+>     date.Key qualified;
+# ^^^^ meta.record.avro
+#     ^^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#             ^ meta.record.avro meta.field meta.field.user.avro
+^     date.Key qualified;
+#              ^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                       ^ meta.record.avro meta.field
+>     foo-bar dashed;
+# ^^^^ meta.record.avro
+#     ^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#            ^ meta.record.avro meta.field meta.field.user.avro
+^     foo-bar dashed;
+#             ^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                   ^ meta.record.avro meta.field
+>     int-range dashed;
+# ^^^^ meta.record.avro
+#     ^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#              ^ meta.record.avro meta.field meta.field.user.avro
+^     int-range dashed;
+#               ^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                     ^ meta.record.avro meta.field
+>     fixed-point @order("ignore") dashed;
+# ^^^^ meta.record.avro
+#     ^^^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#                ^ meta.record.avro meta.field meta.field.user.avro
+^     fixed-point @order("ignore") dashed;
+#                 ^^^^^^ meta.record.avro meta.field meta.field.user.avro meta.decorator meta.decorator.name.avro keyword.control.avro
+#                       ^ meta.record.avro meta.field meta.field.user.avro meta.decorator
+#                        ^ meta.record.avro meta.field meta.field.user.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^     fixed-point @order("ignore") dashed;
+#                         ^^^^^^ meta.record.avro meta.field meta.field.user.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                               ^ meta.record.avro meta.field meta.field.user.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                ^ meta.record.avro meta.field meta.field.user.avro meta.decorator
+^     fixed-point @order("ignore") dashed;
+#                                 ^ meta.record.avro meta.field meta.field.user.avro
+#                                  ^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                                        ^ meta.record.avro meta.field
+>     fixed.Key qualified = "f(x)";
+# ^^^^ meta.record.avro
+#     ^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#              ^ meta.record.avro meta.field meta.field.user.avro
+^     fixed.Key qualified = "f(x)";
+#               ^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                        ^ meta.record.avro meta.field meta.field.user.avro
+#                         ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro
+^     fixed.Key qualified = "f(x)";
+#                          ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro
+#                           ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro string.quoted.double.avro
+#                            ^^^^ meta.record.avro meta.field meta.field.user.avro meta.default.avro string.quoted.double.avro
+^     fixed.Key qualified = "f(x)";
+#                                ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro string.quoted.double.avro
+#                                 ^ meta.record.avro meta.field
+>     `org`.`foo`.Key escaped;
+# ^^^^ meta.record.avro
+#     ^ meta.record.avro meta.field
+#      ^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+^     `org`.`foo`.Key escaped;
+#                    ^ meta.record.avro meta.field meta.field.user.avro
+#                     ^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                            ^ meta.record.avro meta.field
+>     org.foo.Key? optional = null;
+# ^^^^ meta.record.avro
+#     ^^^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#                ^^ meta.record.avro meta.field meta.field.user.avro
+^     org.foo.Key? optional = null;
+#                  ^^^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                          ^ meta.record.avro meta.field meta.field.user.avro
+#                           ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro
+^     org.foo.Key? optional = null;
+#                            ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro
+#                             ^^^^ meta.record.avro meta.field meta.field.user.avro meta.default.avro constant.language.avro
+#                                 ^ meta.record.avro meta.field
+>     local_timestamp_ms builtIn;
+# ^^^^ meta.record.avro
+#     ^^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.logical.avro
+#                       ^ meta.record.avro meta.field meta.field.base.avro
+^     local_timestamp_ms builtIn;
+#                        ^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                               ^ meta.record.avro meta.field
+>     array<org.date.Key> list;
+# ^^^^ meta.record.avro
+#     ^^^^^ meta.record.avro meta.field meta.field.base.avro storage.type.collection.avro
+#          ^ meta.record.avro meta.field meta.field.base.avro
+^     array<org.date.Key> list;
+#           ^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro entity.name.type
+#                       ^ meta.record.avro meta.field meta.field.base.avro
+#                        ^ meta.record.avro meta.field meta.field.base.avro
+^     array<org.date.Key> list;
+#                         ^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                             ^ meta.record.avro meta.field
+>     map<dateRange> dictionary;
+# ^^^^ meta.record.avro
+#     ^^^ meta.record.avro meta.field meta.field.base.avro storage.type.collection.avro
+#        ^ meta.record.avro meta.field meta.field.base.avro
+^     map<dateRange> dictionary;
+#         ^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro entity.name.type
+#                  ^ meta.record.avro meta.field meta.field.base.avro
+#                   ^ meta.record.avro meta.field meta.field.base.avro
+^     map<dateRange> dictionary;
+#                    ^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                              ^ meta.record.avro meta.field
+>     union { null, org.foo.Key, int-range, local_timestamp_ms } either;
+# ^^^^ meta.record.avro
+#     ^^^^^ meta.record.avro meta.field meta.field.base.avro keyword.struct.union.avro
+#          ^^ meta.record.avro meta.field meta.field.base.avro
+^     union { null, org.foo.Key, int-range, local_timestamp_ms } either;
+#            ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#             ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#                 ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+^     union { null, org.foo.Key, int-range, local_timestamp_ms } either;
+#                   ^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro entity.name.type
+#                              ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                                ^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro entity.name.type
+^     union { null, org.foo.Key, int-range, local_timestamp_ms } either;
+#                                         ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                                           ^^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.logical.avro
+#                                                             ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+^     union { null, org.foo.Key, int-range, local_timestamp_ms } either;
+#                                                              ^ meta.record.avro meta.field meta.field.base.avro
+#                                                               ^ meta.record.avro meta.field meta.field.base.avro
+#                                                                ^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+^     union { null, org.foo.Key, int-range, local_timestamp_ms } either;
+#                                                                      ^ meta.record.avro meta.field
+>   }
+# ^^ meta.record.avro
+>
+>   // A field may have the name of a type.
+#   ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>   record FieldNames {
+#   ^^^^^^ keyword.struct.record.avro
+#          ^^^^^^^^^^ entity.name.type.avro
+>     date date;
+# ^^^^ meta.record.avro
+#     ^^^^ meta.record.avro meta.field meta.field.base.avro support.type.logical.avro
+#         ^ meta.record.avro meta.field meta.field.base.avro
+^     date date;
+#          ^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#              ^ meta.record.avro meta.field
+>     int long;
+# ^^^^ meta.record.avro
+#     ^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#        ^ meta.record.avro meta.field meta.field.base.avro
+^     int long;
+#         ^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#             ^ meta.record.avro meta.field
+>     uuid string = "";
+# ^^^^ meta.record.avro
+#     ^^^^ meta.record.avro meta.field meta.field.base.avro support.type.logical.avro
+#         ^ meta.record.avro meta.field meta.field.base.avro
+^     uuid string = "";
+#          ^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                ^ meta.record.avro meta.field meta.field.base.avro
+#                 ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     uuid string = "";
+#                  ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                   ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+#                    ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+^     uuid string = "";
+#                     ^ meta.record.avro meta.field
+>     dateRange date;
+# ^^^^ meta.record.avro
+#     ^^^^^^^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#              ^ meta.record.avro meta.field meta.field.user.avro
+^     dateRange date;
+#               ^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                   ^ meta.record.avro meta.field
+>     array<int> map;
+# ^^^^ meta.record.avro
+#     ^^^^^ meta.record.avro meta.field meta.field.base.avro storage.type.collection.avro
+#          ^ meta.record.avro meta.field meta.field.base.avro
+^     array<int> map;
+#           ^^^ meta.record.avro meta.field meta.field.base.avro meta.type.collection.avro support.type.primitive.avro
+#              ^ meta.record.avro meta.field meta.field.base.avro
+#               ^ meta.record.avro meta.field meta.field.base.avro
+^     array<int> map;
+#                ^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                   ^ meta.record.avro meta.field
+>     union { null, int } union = null;
+# ^^^^ meta.record.avro
+#     ^^^^^ meta.record.avro meta.field meta.field.base.avro keyword.struct.union.avro
+#          ^^ meta.record.avro meta.field meta.field.base.avro
+^     union { null, int } union = null;
+#            ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#             ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#                 ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+^     union { null, int } union = null;
+#                   ^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#                      ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                       ^ meta.record.avro meta.field meta.field.base.avro
+^     union { null, int } union = null;
+#                        ^ meta.record.avro meta.field meta.field.base.avro
+#                         ^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                              ^ meta.record.avro meta.field meta.field.base.avro
+^     union { null, int } union = null;
+#                               ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                 ^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.language.avro
+^     union { null, int } union = null;
+#                                     ^ meta.record.avro meta.field
+>     decimal(9, 2) decimal;
+# ^^^^ meta.record.avro
+#     ^^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.logical.avro
+#            ^ meta.record.avro meta.field meta.field.base.avro
+^     decimal(9, 2) decimal;
+#             ^ meta.record.avro meta.field meta.field.base.avro meta.decimal.length constant.numeric.avro
+#              ^^ meta.record.avro meta.field meta.field.base.avro meta.decimal.length
+#                ^ meta.record.avro meta.field meta.field.base.avro meta.decimal.length constant.numeric.avro
+^     decimal(9, 2) decimal;
+#                 ^ meta.record.avro meta.field meta.field.base.avro
+#                  ^ meta.record.avro meta.field meta.field.base.avro
+#                   ^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+^     decimal(9, 2) decimal;
+#                          ^ meta.record.avro meta.field
+>   }
+# ^^ meta.record.avro
+>
+>   record Defaults {
+#   ^^^^^^ keyword.struct.record.avro
+#          ^^^^^^^^ entity.name.type.avro
+>     decimal(9,2) price = "x";
+# ^^^^ meta.record.avro
+#     ^^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.logical.avro
+#            ^ meta.record.avro meta.field meta.field.base.avro
+^     decimal(9,2) price = "x";
+#             ^ meta.record.avro meta.field meta.field.base.avro meta.decimal.length constant.numeric.avro
+#              ^ meta.record.avro meta.field meta.field.base.avro meta.decimal.length
+#               ^ meta.record.avro meta.field meta.field.base.avro meta.decimal.length constant.numeric.avro
+^     decimal(9,2) price = "x";
+#                ^ meta.record.avro meta.field meta.field.base.avro
+#                 ^ meta.record.avro meta.field meta.field.base.avro
+#                  ^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+^     decimal(9,2) price = "x";
+#                       ^ meta.record.avro meta.field meta.field.base.avro
+#                        ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                         ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     decimal(9,2) price = "x";
+#                          ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+#                           ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+#                            ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+^     decimal(9,2) price = "x";
+#                             ^ meta.record.avro meta.field
+>     union { null, decimal(9,2) } price = null;
+# ^^^^ meta.record.avro
+#     ^^^^^ meta.record.avro meta.field meta.field.base.avro keyword.struct.union.avro
+#          ^^ meta.record.avro meta.field meta.field.base.avro
+^     union { null, decimal(9,2) } price = null;
+#            ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#             ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#                 ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+^     union { null, decimal(9,2) } price = null;
+#                   ^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.logical.avro
+#                          ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                           ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decimal.length constant.numeric.avro
+^     union { null, decimal(9,2) } price = null;
+#                            ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decimal.length
+#                             ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decimal.length constant.numeric.avro
+#                              ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+^     union { null, decimal(9,2) } price = null;
+#                               ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                                ^ meta.record.avro meta.field meta.field.base.avro
+#                                 ^ meta.record.avro meta.field meta.field.base.avro
+^     union { null, decimal(9,2) } price = null;
+#                                  ^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                       ^ meta.record.avro meta.field meta.field.base.avro
+#                                        ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     union { null, decimal(9,2) } price = null;
+#                                         ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                          ^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.language.avro
+#                                              ^ meta.record.avro meta.field
+>     long first = 1, second = 2;
+# ^^^^ meta.record.avro
+#     ^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#         ^ meta.record.avro meta.field meta.field.base.avro
+^     long first = 1, second = 2;
+#          ^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#               ^ meta.record.avro meta.field meta.field.base.avro
+#                ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     long first = 1, second = 2;
+#                 ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                  ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                   ^^ meta.record.avro meta.field meta.field.base.avro
+^     long first = 1, second = 2;
+#                     ^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                           ^ meta.record.avro meta.field meta.field.base.avro
+#                            ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     long first = 1, second = 2;
+#                             ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                              ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                               ^ meta.record.avro meta.field
+>     Key first, second = {"a": 1, "b": [2, 3]}, third;
+# ^^^^ meta.record.avro
+#     ^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+#        ^ meta.record.avro meta.field meta.field.user.avro
+^     Key first, second = {"a": 1, "b": [2, 3]}, third;
+#         ^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#              ^^ meta.record.avro meta.field meta.field.user.avro
+#                ^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+^     Key first, second = {"a": 1, "b": [2, 3]}, third;
+#                      ^ meta.record.avro meta.field meta.field.user.avro
+#                       ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro
+#                        ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro
+^     Key first, second = {"a": 1, "b": [2, 3]}, third;
+#                         ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro
+#                          ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro string.quoted.double.avro
+#                           ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro string.quoted.double.avro
+^     Key first, second = {"a": 1, "b": [2, 3]}, third;
+#                            ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro string.quoted.double.avro
+#                             ^^ meta.record.avro meta.field meta.field.user.avro meta.default.avro
+#                               ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro constant.numeric.avro
+^     Key first, second = {"a": 1, "b": [2, 3]}, third;
+#                                ^^ meta.record.avro meta.field meta.field.user.avro meta.default.avro
+#                                  ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro string.quoted.double.avro
+#                                   ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro string.quoted.double.avro
+^     Key first, second = {"a": 1, "b": [2, 3]}, third;
+#                                    ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro string.quoted.double.avro
+#                                     ^^ meta.record.avro meta.field meta.field.user.avro meta.default.avro
+#                                       ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro
+^     Key first, second = {"a": 1, "b": [2, 3]}, third;
+#                                        ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro constant.numeric.avro
+#                                         ^^ meta.record.avro meta.field meta.field.user.avro meta.default.avro
+#                                           ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro constant.numeric.avro
+^     Key first, second = {"a": 1, "b": [2, 3]}, third;
+#                                            ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro
+#                                             ^ meta.record.avro meta.field meta.field.user.avro meta.default.avro
+#                                              ^^ meta.record.avro meta.field meta.field.user.avro
+^     Key first, second = {"a": 1, "b": [2, 3]}, third;
+#                                                ^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                                                     ^ meta.record.avro meta.field
+>     int @order("ignore") first = 1, /** The second. */ @order("ignore") second = 2;
+# ^^^^ meta.record.avro
+#     ^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#        ^ meta.record.avro meta.field meta.field.base.avro
+^     int @order("ignore") first = 1, /** The second. */ @order("ignore") second = 2;
+#         ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.name.avro keyword.control.avro
+#               ^ meta.record.avro meta.field meta.field.base.avro meta.decorator
+#                ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^     int @order("ignore") first = 1, /** The second. */ @order("ignore") second = 2;
+#                 ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                       ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                        ^ meta.record.avro meta.field meta.field.base.avro meta.decorator
+^     int @order("ignore") first = 1, /** The second. */ @order("ignore") second = 2;
+#                         ^ meta.record.avro meta.field meta.field.base.avro
+#                          ^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                               ^ meta.record.avro meta.field meta.field.base.avro
+^     int @order("ignore") first = 1, /** The second. */ @order("ignore") second = 2;
+#                                ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                 ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                  ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+^     int @order("ignore") first = 1, /** The second. */ @order("ignore") second = 2;
+#                                   ^^ meta.record.avro meta.field meta.field.base.avro
+#                                     ^^ meta.record.avro meta.field meta.field.base.avro comment.block.avro punctuation.definition.comment.avro
+#                                       ^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro comment.block.avro
+^     int @order("ignore") first = 1, /** The second. */ @order("ignore") second = 2;
+#                                                     ^^ meta.record.avro meta.field meta.field.base.avro comment.block.avro punctuation.definition.comment.avro
+#                                                       ^ meta.record.avro meta.field meta.field.base.avro
+#                                                        ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.name.avro keyword.control.avro
+^     int @order("ignore") first = 1, /** The second. */ @order("ignore") second = 2;
+#                                                              ^ meta.record.avro meta.field meta.field.base.avro meta.decorator
+#                                                               ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                                                ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^     int @order("ignore") first = 1, /** The second. */ @order("ignore") second = 2;
+#                                                                      ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                                                       ^ meta.record.avro meta.field meta.field.base.avro meta.decorator
+#                                                                        ^ meta.record.avro meta.field meta.field.base.avro
+^     int @order("ignore") first = 1, /** The second. */ @order("ignore") second = 2;
+#                                                                         ^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                                                               ^ meta.record.avro meta.field meta.field.base.avro
+#                                                                                ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     int @order("ignore") first = 1, /** The second. */ @order("ignore") second = 2;
+#                                                                                 ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                                                                  ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                                                                                   ^ meta.record.avro meta.field
+>     // Avro has no fixed fields. The size and the default are marked anyway.
+# ^^^^ meta.record.avro
+#     ^^ meta.record.avro comment.line.double-slash.avro punctuation.definition.comment.avro
+#       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.record.avro comment.line.double-slash.avro
+>     fixed uuid(36) = "123e4567-e89b-12d3-a456-426614174000";
+# ^^^^ meta.record.avro
+#     ^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.logical.avro
+#          ^ meta.record.avro meta.field meta.field.base.avro
+^     fixed uuid(36) = "123e4567-e89b-12d3-a456-426614174000";
+#           ^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#               ^ meta.record.avro meta.field meta.field.base.avro
+#                ^^ meta.record.avro meta.field meta.field.base.avro constant.numeric.avro
+^     fixed uuid(36) = "123e4567-e89b-12d3-a456-426614174000";
+#                  ^ meta.record.avro meta.field meta.field.base.avro
+#                   ^ meta.record.avro meta.field meta.field.base.avro
+#                    ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     fixed uuid(36) = "123e4567-e89b-12d3-a456-426614174000";
+#                     ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                      ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+#                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+^     fixed uuid(36) = "123e4567-e89b-12d3-a456-426614174000";
+#                                                           ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+#                                                            ^ meta.record.avro meta.field
+>     fixed MD5(16);
+# ^^^^ meta.record.avro
+#     ^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.logical.avro
+#          ^ meta.record.avro meta.field meta.field.base.avro
+^     fixed MD5(16);
+#           ^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#              ^ meta.record.avro meta.field meta.field.base.avro
+#               ^^ meta.record.avro meta.field meta.field.base.avro constant.numeric.avro
+^     fixed MD5(16);
+#                 ^ meta.record.avro meta.field meta.field.base.avro
+#                  ^ meta.record.avro meta.field
+>     fixed MD5(/* size */ 16);
+# ^^^^ meta.record.avro
+#     ^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.logical.avro
+#          ^ meta.record.avro meta.field meta.field.base.avro
+^     fixed MD5(/* size */ 16);
+#           ^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#              ^ meta.record.avro meta.field meta.field.base.avro
+#               ^^ meta.record.avro meta.field meta.field.base.avro comment.block.avro punctuation.definition.comment.avro
+^     fixed MD5(/* size */ 16);
+#                 ^^^^^^ meta.record.avro meta.field meta.field.base.avro comment.block.avro
+#                       ^^ meta.record.avro meta.field meta.field.base.avro comment.block.avro punctuation.definition.comment.avro
+#                         ^ meta.record.avro meta.field meta.field.base.avro
+^     fixed MD5(/* size */ 16);
+#                          ^^ meta.record.avro meta.field meta.field.base.avro constant.numeric.avro
+#                            ^ meta.record.avro meta.field meta.field.base.avro
+#                             ^ meta.record.avro meta.field
+>   }
+# ^^ meta.record.avro
+>
+>   record Numbers {
+#   ^^^^^^ keyword.struct.record.avro
+#          ^^^^^^^ entity.name.type.avro
+>     long n = [0, 12L, -1L, 017, 0xFF, -0xffL];
+# ^^^^ meta.record.avro
+#     ^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#         ^ meta.record.avro meta.field meta.field.base.avro
+^     long n = [0, 12L, -1L, 017, 0xFF, -0xffL];
+#          ^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#           ^ meta.record.avro meta.field meta.field.base.avro
+#            ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     long n = [0, 12L, -1L, 017, 0xFF, -0xffL];
+#             ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#              ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#               ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+^     long n = [0, 12L, -1L, 017, 0xFF, -0xffL];
+#                ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                  ^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                     ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     long n = [0, 12L, -1L, 017, 0xFF, -0xffL];
+#                       ^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                          ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                            ^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+^     long n = [0, 12L, -1L, 017, 0xFF, -0xffL];
+#                               ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                 ^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                                     ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     long n = [0, 12L, -1L, 017, 0xFF, -0xffL];
+#                                       ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                                             ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                              ^ meta.record.avro meta.field
+>     double n = [1e5, -1.5E-3, 2., .5, -.5, +1.5, 1f, 2.5d, 0x1.8p3];
+# ^^^^ meta.record.avro
+#     ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#           ^ meta.record.avro meta.field meta.field.base.avro
+^     double n = [1e5, -1.5E-3, 2., .5, -.5, +1.5, 1f, 2.5d, 0x1.8p3];
+#            ^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#             ^ meta.record.avro meta.field meta.field.base.avro
+#              ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     double n = [1e5, -1.5E-3, 2., .5, -.5, +1.5, 1f, 2.5d, 0x1.8p3];
+#               ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                 ^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+^     double n = [1e5, -1.5E-3, 2., .5, -.5, +1.5, 1f, 2.5d, 0x1.8p3];
+#                    ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                      ^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                             ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     double n = [1e5, -1.5E-3, 2., .5, -.5, +1.5, 1f, 2.5d, 0x1.8p3];
+#                               ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                                 ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                   ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+^     double n = [1e5, -1.5E-3, 2., .5, -.5, +1.5, 1f, 2.5d, 0x1.8p3];
+#                                     ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                       ^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                                          ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     double n = [1e5, -1.5E-3, 2., .5, -.5, +1.5, 1f, 2.5d, 0x1.8p3];
+#                                            ^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                                                ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                                  ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+^     double n = [1e5, -1.5E-3, 2., .5, -.5, +1.5, 1f, 2.5d, 0x1.8p3];
+#                                                    ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                                      ^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                                                          ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     double n = [1e5, -1.5E-3, 2., .5, -.5, +1.5, 1f, 2.5d, 0x1.8p3];
+#                                                            ^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                                                                   ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                                                    ^ meta.record.avro meta.field
+>     double n = [NaN, Infinity, -Infinity];
+# ^^^^ meta.record.avro
+#     ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#           ^ meta.record.avro meta.field meta.field.base.avro
+^     double n = [NaN, Infinity, -Infinity];
+#            ^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#             ^ meta.record.avro meta.field meta.field.base.avro
+#              ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     double n = [NaN, Infinity, -Infinity];
+#               ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                 ^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+^     double n = [NaN, Infinity, -Infinity];
+#                    ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                      ^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                              ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     double n = [NaN, Infinity, -Infinity];
+#                                ^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                                         ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                          ^ meta.record.avro meta.field
+>     long notNumbers = [NaNs, x1e5, 1x, 1e];
+# ^^^^ meta.record.avro
+#     ^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#         ^ meta.record.avro meta.field meta.field.base.avro
+^     long notNumbers = [NaNs, x1e5, 1x, 1e];
+#          ^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                    ^ meta.record.avro meta.field meta.field.base.avro
+#                     ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     long notNumbers = [NaNs, x1e5, 1x, 1e];
+#                      ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                       ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                        ^^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     long notNumbers = [NaNs, x1e5, 1x, 1e];
+#                                          ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                           ^ meta.record.avro meta.field
+>   }
+# ^^ meta.record.avro
+>
+>   org.foo.Key qualified(org.foo.Key a, dateRange b, date date, foo-bar c);
+#   ^^^^^^^^^^^ entity.name.type
+#               ^^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                        ^ meta.function
+^   org.foo.Key qualified(org.foo.Key a, dateRange b, date date, foo-bar c);
+#                         ^^^^^^^^^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type entity.name.type
+#                                    ^ meta.function meta.function.parameters.avro meta.function.param
+#                                     ^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+^   org.foo.Key qualified(org.foo.Key a, dateRange b, date date, foo-bar c);
+#                                      ^ meta.function meta.function.parameters.avro meta.function.param
+#                                       ^ meta.function meta.function.parameters.avro meta.function.param
+#                                        ^^^^^^^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type entity.name.type
+^   org.foo.Key qualified(org.foo.Key a, dateRange b, date date, foo-bar c);
+#                                                 ^ meta.function meta.function.parameters.avro meta.function.param
+#                                                  ^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#                                                   ^ meta.function meta.function.parameters.avro meta.function.param
+^   org.foo.Key qualified(org.foo.Key a, dateRange b, date date, foo-bar c);
+#                                                    ^ meta.function meta.function.parameters.avro meta.function.param
+#                                                     ^^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.logical.avro
+#                                                         ^ meta.function meta.function.parameters.avro meta.function.param
+^   org.foo.Key qualified(org.foo.Key a, dateRange b, date date, foo-bar c);
+#                                                          ^^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#                                                              ^ meta.function meta.function.parameters.avro meta.function.param
+#                                                               ^ meta.function meta.function.parameters.avro meta.function.param
+^   org.foo.Key qualified(org.foo.Key a, dateRange b, date date, foo-bar c);
+#                                                                ^^^^^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type entity.name.type
+#                                                                       ^ meta.function meta.function.parameters.avro meta.function.param
+#                                                                        ^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+^   org.foo.Key qualified(org.foo.Key a, dateRange b, date date, foo-bar c);
+#                                                                         ^ meta.function
+>   local_timestamp_ms builtIn(local_timestamp_ms at);
+#   ^^^^^^^^^^^^^^^^^^ support.type.logical.avro
+#                      ^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                             ^ meta.function
+^   local_timestamp_ms builtIn(local_timestamp_ms at);
+#                              ^^^^^^^^^^^^^^^^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.logical.avro
+#                                                ^ meta.function meta.function.parameters.avro meta.function.param
+#                                                 ^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+^   local_timestamp_ms builtIn(local_timestamp_ms at);
+#                                                   ^ meta.function
+>
+>   // The name of a return type can start with a keyword.
+#   ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>   fixed-point dashed(int a);
+#   ^^^^^^^^^^^ entity.name.type
+#               ^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                     ^ meta.function
+^   fixed-point dashed(int a);
+#                      ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+#                         ^ meta.function meta.function.parameters.avro meta.function.param
+#                          ^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+^   fixed-point dashed(int a);
+#                           ^ meta.function
+>   record-x dashed();
+#   ^^^^^^^^ entity.name.type
+#            ^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                  ^ meta.function
+^   record-x dashed();
+#                   ^ meta.function
+>   protocol-x dashed();
+#   ^^^^^^^^^^ entity.name.type
+#              ^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                    ^ meta.function
+^   protocol-x dashed();
+#                     ^ meta.function
+>   oneway-x dashed();
+#   ^^^^^^^^ entity.name.type
+#            ^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                  ^ meta.function
+^   oneway-x dashed();
+#                   ^ meta.function
+>   null.Key qualified();
+#   ^^^^^^^^ entity.name.type
+#            ^^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                     ^ meta.function
+^   null.Key qualified();
+#                      ^ meta.function
+>   true.Key qualified();
+#   ^^^^^^^^ entity.name.type
+#            ^^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                     ^ meta.function
+^   true.Key qualified();
+#                      ^ meta.function
+>   throws.Key qualified();
+#   ^^^^^^^^^^ entity.name.type
+#              ^^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                       ^ meta.function
+^   throws.Key qualified();
+#                        ^ meta.function
+>
+>   void dashed-name(int a);
+#   ^^^^ support.type.primitive.avro
+#        ^^^^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                   ^ meta.function
+^   void dashed-name(int a);
+#                    ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+#                       ^ meta.function meta.function.parameters.avro meta.function.param
+#                        ^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+^   void dashed-name(int a);
+#                         ^ meta.function
+>   void collections(array<int> a, map<org.foo.Key> b = {}, union { null, int } c = null, int d);
+#   ^^^^ support.type.primitive.avro
+#        ^^^^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                   ^ meta.function
+^   void collections(array<int> a, map<org.foo.Key> b = {}, union { null, int } c = null, int d);
+#                    ^^^^^ meta.function meta.function.parameters.avro meta.function.param storage.type.collection.avro
+#                         ^ meta.function meta.function.parameters.avro meta.function.param
+#                          ^^^ meta.function meta.function.parameters.avro meta.function.param meta.type.collection.avro support.type.primitive.avro
+^   void collections(array<int> a, map<org.foo.Key> b = {}, union { null, int } c = null, int d);
+#                             ^ meta.function meta.function.parameters.avro meta.function.param
+#                              ^ meta.function meta.function.parameters.avro meta.function.param
+#                               ^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+^   void collections(array<int> a, map<org.foo.Key> b = {}, union { null, int } c = null, int d);
+#                                ^ meta.function meta.function.parameters.avro meta.function.param
+#                                 ^ meta.function meta.function.parameters.avro meta.function.param
+#                                  ^^^ meta.function meta.function.parameters.avro meta.function.param storage.type.collection.avro
+^   void collections(array<int> a, map<org.foo.Key> b = {}, union { null, int } c = null, int d);
+#                                     ^ meta.function meta.function.parameters.avro meta.function.param
+#                                      ^^^^^^^^^^^ meta.function meta.function.parameters.avro meta.function.param meta.type.collection.avro entity.name.type
+#                                                 ^ meta.function meta.function.parameters.avro meta.function.param
+^   void collections(array<int> a, map<org.foo.Key> b = {}, union { null, int } c = null, int d);
+#                                                  ^ meta.function meta.function.parameters.avro meta.function.param
+#                                                   ^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#                                                    ^ meta.function meta.function.parameters.avro meta.function.param
+^   void collections(array<int> a, map<org.foo.Key> b = {}, union { null, int } c = null, int d);
+#                                                     ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+#                                                      ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+#                                                       ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+^   void collections(array<int> a, map<org.foo.Key> b = {}, union { null, int } c = null, int d);
+#                                                        ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+#                                                         ^ meta.function meta.function.parameters.avro meta.function.param
+#                                                          ^ meta.function meta.function.parameters.avro meta.function.param
+^   void collections(array<int> a, map<org.foo.Key> b = {}, union { null, int } c = null, int d);
+#                                                           ^^^^^ meta.function meta.function.parameters.avro meta.function.param keyword.struct.union.avro
+#                                                                ^^ meta.function meta.function.parameters.avro meta.function.param
+#                                                                  ^ meta.function meta.function.parameters.avro meta.function.param meta.type.union.avro
+^   void collections(array<int> a, map<org.foo.Key> b = {}, union { null, int } c = null, int d);
+#                                                                   ^^^^ meta.function meta.function.parameters.avro meta.function.param meta.type.union.avro support.type.primitive.avro
+#                                                                       ^^ meta.function meta.function.parameters.avro meta.function.param meta.type.union.avro
+#                                                                         ^^^ meta.function meta.function.parameters.avro meta.function.param meta.type.union.avro support.type.primitive.avro
+^   void collections(array<int> a, map<org.foo.Key> b = {}, union { null, int } c = null, int d);
+#                                                                            ^ meta.function meta.function.parameters.avro meta.function.param meta.type.union.avro
+#                                                                             ^ meta.function meta.function.parameters.avro meta.function.param
+#                                                                              ^ meta.function meta.function.parameters.avro meta.function.param
+^   void collections(array<int> a, map<org.foo.Key> b = {}, union { null, int } c = null, int d);
+#                                                                               ^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#                                                                                ^ meta.function meta.function.parameters.avro meta.function.param
+#                                                                                 ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+^   void collections(array<int> a, map<org.foo.Key> b = {}, union { null, int } c = null, int d);
+#                                                                                  ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+#                                                                                   ^^^^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro constant.language.avro
+#                                                                                       ^ meta.function meta.function.parameters.avro meta.function.param
+^   void collections(array<int> a, map<org.foo.Key> b = {}, union { null, int } c = null, int d);
+#                                                                                        ^ meta.function meta.function.parameters.avro meta.function.param
+#                                                                                         ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+#                                                                                            ^ meta.function meta.function.parameters.avro meta.function.param
+^   void collections(array<int> a, map<org.foo.Key> b = {}, union { null, int } c = null, int d);
+#                                                                                             ^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#                                                                                              ^ meta.function
+>   void defaults(array<int> a = [1, 2], int b = 3, string c = "a, b", int d);
+#   ^^^^ support.type.primitive.avro
+#        ^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                ^ meta.function
+^   void defaults(array<int> a = [1, 2], int b = 3, string c = "a, b", int d);
+#                 ^^^^^ meta.function meta.function.parameters.avro meta.function.param storage.type.collection.avro
+#                      ^ meta.function meta.function.parameters.avro meta.function.param
+#                       ^^^ meta.function meta.function.parameters.avro meta.function.param meta.type.collection.avro support.type.primitive.avro
+^   void defaults(array<int> a = [1, 2], int b = 3, string c = "a, b", int d);
+#                          ^ meta.function meta.function.parameters.avro meta.function.param
+#                           ^ meta.function meta.function.parameters.avro meta.function.param
+#                            ^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+^   void defaults(array<int> a = [1, 2], int b = 3, string c = "a, b", int d);
+#                             ^ meta.function meta.function.parameters.avro meta.function.param
+#                              ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+#                               ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+^   void defaults(array<int> a = [1, 2], int b = 3, string c = "a, b", int d);
+#                                ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+#                                 ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro constant.numeric.avro
+#                                  ^^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+^   void defaults(array<int> a = [1, 2], int b = 3, string c = "a, b", int d);
+#                                    ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro constant.numeric.avro
+#                                     ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+#                                      ^ meta.function meta.function.parameters.avro meta.function.param
+^   void defaults(array<int> a = [1, 2], int b = 3, string c = "a, b", int d);
+#                                       ^ meta.function meta.function.parameters.avro meta.function.param
+#                                        ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+#                                           ^ meta.function meta.function.parameters.avro meta.function.param
+^   void defaults(array<int> a = [1, 2], int b = 3, string c = "a, b", int d);
+#                                            ^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#                                             ^ meta.function meta.function.parameters.avro meta.function.param
+#                                              ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+^   void defaults(array<int> a = [1, 2], int b = 3, string c = "a, b", int d);
+#                                               ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+#                                                ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro constant.numeric.avro
+#                                                 ^ meta.function meta.function.parameters.avro meta.function.param
+^   void defaults(array<int> a = [1, 2], int b = 3, string c = "a, b", int d);
+#                                                  ^ meta.function meta.function.parameters.avro meta.function.param
+#                                                   ^^^^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+#                                                         ^ meta.function meta.function.parameters.avro meta.function.param
+^   void defaults(array<int> a = [1, 2], int b = 3, string c = "a, b", int d);
+#                                                          ^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#                                                           ^ meta.function meta.function.parameters.avro meta.function.param
+#                                                            ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+^   void defaults(array<int> a = [1, 2], int b = 3, string c = "a, b", int d);
+#                                                             ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro
+#                                                              ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro string.quoted.double.avro
+#                                                               ^^^^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro string.quoted.double.avro
+^   void defaults(array<int> a = [1, 2], int b = 3, string c = "a, b", int d);
+#                                                                   ^ meta.function meta.function.parameters.avro meta.function.param meta.default.avro string.quoted.double.avro
+#                                                                    ^ meta.function meta.function.parameters.avro meta.function.param
+#                                                                     ^ meta.function meta.function.parameters.avro meta.function.param
+^   void defaults(array<int> a = [1, 2], int b = 3, string c = "a, b", int d);
+#                                                                      ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+#                                                                         ^ meta.function meta.function.parameters.avro meta.function.param
+#                                                                          ^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+^   void defaults(array<int> a = [1, 2], int b = 3, string c = "a, b", int d);
+#                                                                           ^ meta.function
+>   decimal(9,2) decimals(decimal(9,2) price, int count);
+#   ^^^^^^^ support.type.logical.avro
+#           ^ meta.decimal.length constant.numeric.avro
+#            ^ meta.decimal.length
+^   decimal(9,2) decimals(decimal(9,2) price, int count);
+#             ^ meta.decimal.length constant.numeric.avro
+#                ^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                        ^ meta.function
+^   decimal(9,2) decimals(decimal(9,2) price, int count);
+#                         ^^^^^^^ meta.function meta.function.parameters.avro meta.function.param support.type.logical.avro
+#                                ^ meta.function meta.function.parameters.avro meta.function.param
+#                                 ^ meta.function meta.function.parameters.avro meta.function.param meta.decimal.length constant.numeric.avro
+^   decimal(9,2) decimals(decimal(9,2) price, int count);
+#                                  ^ meta.function meta.function.parameters.avro meta.function.param meta.decimal.length
+#                                   ^ meta.function meta.function.parameters.avro meta.function.param meta.decimal.length constant.numeric.avro
+#                                    ^ meta.function meta.function.parameters.avro meta.function.param
+^   decimal(9,2) decimals(decimal(9,2) price, int count);
+#                                     ^ meta.function meta.function.parameters.avro meta.function.param
+#                                      ^^^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#                                           ^ meta.function meta.function.parameters.avro meta.function.param
+^   decimal(9,2) decimals(decimal(9,2) price, int count);
+#                                            ^ meta.function meta.function.parameters.avro meta.function.param
+#                                             ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+#                                                ^ meta.function meta.function.parameters.avro meta.function.param
+^   decimal(9,2) decimals(decimal(9,2) price, int count);
+#                                                 ^^^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#                                                      ^ meta.function
+>   union { null, decimal(9,2) } decimals(@order("ignore") decimal(9,2) @order("ignore") price, int count);
+#   ^^^^^ keyword.struct.union.avro
+#          ^ meta.type.union.avro
+#           ^^^^ meta.type.union.avro support.type.primitive.avro
+^   union { null, decimal(9,2) } decimals(@order("ignore") decimal(9,2) @order("ignore") price, int count);
+#               ^^ meta.type.union.avro
+#                 ^^^^^^^ meta.type.union.avro support.type.logical.avro
+#                        ^ meta.type.union.avro
+^   union { null, decimal(9,2) } decimals(@order("ignore") decimal(9,2) @order("ignore") price, int count);
+#                         ^ meta.type.union.avro meta.decimal.length constant.numeric.avro
+#                          ^ meta.type.union.avro meta.decimal.length
+#                           ^ meta.type.union.avro meta.decimal.length constant.numeric.avro
+^   union { null, decimal(9,2) } decimals(@order("ignore") decimal(9,2) @order("ignore") price, int count);
+#                            ^ meta.type.union.avro
+#                             ^ meta.type.union.avro
+#                                ^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+^   union { null, decimal(9,2) } decimals(@order("ignore") decimal(9,2) @order("ignore") price, int count);
+#                                        ^ meta.function
+#                                         ^^^^^^ meta.function meta.function.parameters.avro meta.function.param meta.decorator meta.decorator.name.avro keyword.control.avro
+#                                               ^ meta.function meta.function.parameters.avro meta.function.param meta.decorator
+^   union { null, decimal(9,2) } decimals(@order("ignore") decimal(9,2) @order("ignore") price, int count);
+#                                                ^ meta.function meta.function.parameters.avro meta.function.param meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                                 ^^^^^^ meta.function meta.function.parameters.avro meta.function.param meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                                       ^ meta.function meta.function.parameters.avro meta.function.param meta.decorator meta.decorator.avro string.quoted.double.avro
+^   union { null, decimal(9,2) } decimals(@order("ignore") decimal(9,2) @order("ignore") price, int count);
+#                                                        ^ meta.function meta.function.parameters.avro meta.function.param meta.decorator
+#                                                         ^ meta.function meta.function.parameters.avro meta.function.param
+#                                                          ^^^^^^^ meta.function meta.function.parameters.avro meta.function.param support.type.logical.avro
+^   union { null, decimal(9,2) } decimals(@order("ignore") decimal(9,2) @order("ignore") price, int count);
+#                                                                 ^ meta.function meta.function.parameters.avro meta.function.param
+#                                                                  ^ meta.function meta.function.parameters.avro meta.function.param meta.decimal.length constant.numeric.avro
+#                                                                   ^ meta.function meta.function.parameters.avro meta.function.param meta.decimal.length
+^   union { null, decimal(9,2) } decimals(@order("ignore") decimal(9,2) @order("ignore") price, int count);
+#                                                                    ^ meta.function meta.function.parameters.avro meta.function.param meta.decimal.length constant.numeric.avro
+#                                                                     ^ meta.function meta.function.parameters.avro meta.function.param
+#                                                                      ^ meta.function meta.function.parameters.avro meta.function.param
+^   union { null, decimal(9,2) } decimals(@order("ignore") decimal(9,2) @order("ignore") price, int count);
+#                                                                       ^^^^^^ meta.function meta.function.parameters.avro meta.function.param meta.decorator meta.decorator.name.avro keyword.control.avro
+#                                                                             ^ meta.function meta.function.parameters.avro meta.function.param meta.decorator
+#                                                                              ^ meta.function meta.function.parameters.avro meta.function.param meta.decorator meta.decorator.avro string.quoted.double.avro
+^   union { null, decimal(9,2) } decimals(@order("ignore") decimal(9,2) @order("ignore") price, int count);
+#                                                                               ^^^^^^ meta.function meta.function.parameters.avro meta.function.param meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                                                                     ^ meta.function meta.function.parameters.avro meta.function.param meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                                                                      ^ meta.function meta.function.parameters.avro meta.function.param meta.decorator
+^   union { null, decimal(9,2) } decimals(@order("ignore") decimal(9,2) @order("ignore") price, int count);
+#                                                                                       ^ meta.function meta.function.parameters.avro meta.function.param
+#                                                                                        ^^^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#                                                                                             ^ meta.function meta.function.parameters.avro meta.function.param
+^   union { null, decimal(9,2) } decimals(@order("ignore") decimal(9,2) @order("ignore") price, int count);
+#                                                                                              ^ meta.function meta.function.parameters.avro meta.function.param
+#                                                                                               ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+#                                                                                                  ^ meta.function meta.function.parameters.avro meta.function.param
+^   union { null, decimal(9,2) } decimals(@order("ignore") decimal(9,2) @order("ignore") price, int count);
+#                                                                                                   ^^^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#                                                                                                        ^ meta.function
+>   void throwing() throws org.foo.Failure, Other;
+#   ^^^^ support.type.primitive.avro
+#        ^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                ^ meta.function
+^   void throwing() throws org.foo.Failure, Other;
+#                 ^ meta.function
+#                   ^^^^^^ meta.throws keyword.control.avro
+#                         ^ meta.throws
+^   void throwing() throws org.foo.Failure, Other;
+#                          ^^^^^^^^^^^^^^^ meta.throws entity.name.type.avro
+#                                         ^^ meta.throws
+#                                           ^^^^^ meta.throws entity.name.type.avro
+> }

@@ -1,0 +1,285 @@
+---
+source: names.avdl
+grammar: source.avro
+---
+> @foo.bar("x")
+# ^^^^^^^^ meta.decorator meta.decorator.name.avro entity.name.tag.avro
+#         ^ meta.decorator
+#          ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+^ @foo.bar("x")
+#           ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#            ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#             ^ meta.decorator
+> protocol `error` {
+# ^^^^^^^^ keyword.struct.avro
+#           ^^^^^ entity.name.type.avro
+>   @avro.java.`string`("String")
+#   ^^^^^^^^^^^^^^^^^^^ meta.decorator meta.decorator.name.avro entity.name.tag.avro
+#                      ^ meta.decorator
+#                       ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+^   @avro.java.`string`("String")
+#                        ^^^^^^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                              ^ meta.decorator meta.decorator.avro string.quoted.double.avro
+#                               ^ meta.decorator
+>   record `record` {
+#   ^^^^^^ keyword.struct.record.avro
+#           ^^^^^^ entity.name.type.avro
+>     @foo.bar("x") long a;
+# ^^^^ meta.record.avro
+#     ^^^^^^^^ meta.record.avro meta.field meta.decorator meta.decorator.name.avro entity.name.tag.avro
+#             ^ meta.record.avro meta.field meta.decorator
+^     @foo.bar("x") long a;
+#              ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#               ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#                ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+^     @foo.bar("x") long a;
+#                 ^ meta.record.avro meta.field meta.decorator
+#                  ^ meta.record.avro meta.field
+#                   ^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+^     @foo.bar("x") long a;
+#                       ^ meta.record.avro meta.field meta.field.base.avro
+#                        ^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                         ^ meta.record.avro meta.field
+>     @avro.java.`string`("String") string b;
+# ^^^^ meta.record.avro
+#     ^^^^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.decorator meta.decorator.name.avro entity.name.tag.avro
+#                        ^ meta.record.avro meta.field meta.decorator
+^     @avro.java.`string`("String") string b;
+#                         ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#                          ^^^^^^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+^     @avro.java.`string`("String") string b;
+#                                 ^ meta.record.avro meta.field meta.decorator
+#                                  ^ meta.record.avro meta.field
+#                                   ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+^     @avro.java.`string`("String") string b;
+#                                         ^ meta.record.avro meta.field meta.field.base.avro
+#                                          ^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                           ^ meta.record.avro meta.field
+>     @`order`("x") int @order("ignore") c;
+# ^^^^ meta.record.avro
+#     ^^^^^^^^ meta.record.avro meta.field meta.decorator meta.decorator.name.avro entity.name.tag.avro
+#             ^ meta.record.avro meta.field meta.decorator
+^     @`order`("x") int @order("ignore") c;
+#              ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#               ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#                ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+^     @`order`("x") int @order("ignore") c;
+#                 ^ meta.record.avro meta.field meta.decorator
+#                  ^ meta.record.avro meta.field
+#                   ^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+^     @`order`("x") int @order("ignore") c;
+#                      ^ meta.record.avro meta.field meta.field.base.avro
+#                       ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.name.avro keyword.control.avro
+#                             ^ meta.record.avro meta.field meta.field.base.avro meta.decorator
+^     @`order`("x") int @order("ignore") c;
+#                              ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                               ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                     ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^     @`order`("x") int @order("ignore") c;
+#                                      ^ meta.record.avro meta.field meta.field.base.avro meta.decorator
+#                                       ^ meta.record.avro meta.field meta.field.base.avro
+#                                        ^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+^     @`order`("x") int @order("ignore") c;
+#                                         ^ meta.record.avro meta.field
+>     @order.by("x") int @namespace-x("y") d;
+# ^^^^ meta.record.avro
+#     ^^^^^^^^^ meta.record.avro meta.field meta.decorator meta.decorator.name.avro entity.name.tag.avro
+#              ^ meta.record.avro meta.field meta.decorator
+^     @order.by("x") int @namespace-x("y") d;
+#               ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#                ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+#                 ^ meta.record.avro meta.field meta.decorator meta.decorator.avro string.quoted.double.avro
+^     @order.by("x") int @namespace-x("y") d;
+#                  ^ meta.record.avro meta.field meta.decorator
+#                   ^ meta.record.avro meta.field
+#                    ^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+^     @order.by("x") int @namespace-x("y") d;
+#                       ^ meta.record.avro meta.field meta.field.base.avro
+#                        ^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.name.avro entity.name.tag.avro
+#                                    ^ meta.record.avro meta.field meta.field.base.avro meta.decorator
+^     @order.by("x") int @namespace-x("y") d;
+#                                     ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                      ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                       ^ meta.record.avro meta.field meta.field.base.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^     @order.by("x") int @namespace-x("y") d;
+#                                        ^ meta.record.avro meta.field meta.field.base.avro meta.decorator
+#                                         ^ meta.record.avro meta.field meta.field.base.avro
+#                                          ^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+^     @order.by("x") int @namespace-x("y") d;
+#                                           ^ meta.record.avro meta.field
+>   }
+# ^^ meta.record.avro
+>   record foo-bar { int a; }
+#   ^^^^^^ keyword.struct.record.avro
+#          ^^^^^^^ entity.name.type.avro
+#                   ^ meta.record.avro
+^   record foo-bar { int a; }
+#                    ^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#                       ^ meta.record.avro meta.field meta.field.base.avro
+#                        ^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+^   record foo-bar { int a; }
+#                         ^ meta.record.avro meta.field
+#                          ^ meta.record.avro
+>   record org.foo.R { int a; }
+#   ^^^^^^ keyword.struct.record.avro
+#          ^^^^^^^^^ entity.name.type.avro
+#                     ^ meta.record.avro
+^   record org.foo.R { int a; }
+#                      ^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#                         ^ meta.record.avro meta.field meta.field.base.avro
+#                          ^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+^   record org.foo.R { int a; }
+#                           ^ meta.record.avro meta.field
+#                            ^ meta.record.avro
+>   error `map` { int a; }
+#   ^^^^^ keyword.struct.error.avro
+#          ^^^ entity.name.type.avro
+#                ^ meta.error.avro
+^   error `map` { int a; }
+#                 ^^^ meta.error.avro meta.field meta.field.base.avro support.type.primitive.avro
+#                    ^ meta.error.avro meta.field meta.field.base.avro
+#                     ^ meta.error.avro meta.field meta.field.base.avro variable.name.avro
+^   error `map` { int a; }
+#                      ^ meta.error.avro meta.field
+#                       ^ meta.error.avro
+>   error org.foo.E { int a; }
+#   ^^^^^ keyword.struct.error.avro
+#         ^^^^^^^^^ entity.name.type.avro
+#                    ^ meta.error.avro
+^   error org.foo.E { int a; }
+#                     ^^^ meta.error.avro meta.field meta.field.base.avro support.type.primitive.avro
+#                        ^ meta.error.avro meta.field meta.field.base.avro
+#                         ^ meta.error.avro meta.field meta.field.base.avro variable.name.avro
+^   error org.foo.E { int a; }
+#                          ^ meta.error.avro meta.field
+#                           ^ meta.error.avro
+>   enum `enum` { A, B } = A;
+#   ^^^^ keyword.struct.enum.avro
+#         ^^^^ entity.name.type.avro
+#                ^ meta.enum.declaration.avro
+^   enum `enum` { A, B } = A;
+#                 ^ meta.enum.declaration.avro variable.other.enummember.avro
+#                  ^^ meta.enum.declaration.avro
+#                    ^ meta.enum.declaration.avro variable.other.enummember.avro
+^   enum `enum` { A, B } = A;
+#                     ^ meta.enum.declaration.avro
+#                          ^ constant.language.avro
+>   enum org.foo.Shape { A, B }
+#   ^^^^ keyword.struct.enum.avro
+#        ^^^^^^^^^^^^^ entity.name.type.avro
+#                       ^ meta.enum.declaration.avro
+^   enum org.foo.Shape { A, B }
+#                        ^ meta.enum.declaration.avro variable.other.enummember.avro
+#                         ^^ meta.enum.declaration.avro
+#                           ^ meta.enum.declaration.avro variable.other.enummember.avro
+^   enum org.foo.Shape { A, B }
+#                            ^ meta.enum.declaration.avro
+>   fixed org.foo.MD5(0x10);
+#   ^^^^^ support.type.logical.avro
+#        ^ meta.fixed.avro
+#         ^^^^^^^^^^^ meta.fixed.avro entity.name.type.avro
+^   fixed org.foo.MD5(0x10);
+#                     ^^^^ meta.fixed.length constant.numeric.avro
+>   fixed `fixed`(16);
+#   ^^^^^ support.type.logical.avro
+#        ^^ meta.fixed.avro
+#          ^^^^^ meta.fixed.avro entity.name.type.avro
+^   fixed `fixed`(16);
+#               ^ meta.fixed.avro
+#                 ^^ meta.fixed.length constant.numeric.avro
+>
+>   record Sizes {
+#   ^^^^^^ keyword.struct.record.avro
+#          ^^^^^ entity.name.type.avro
+>     decimal(0x9, 2) a;
+# ^^^^ meta.record.avro
+#     ^^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.logical.avro
+#            ^ meta.record.avro meta.field meta.field.base.avro
+^     decimal(0x9, 2) a;
+#             ^^^ meta.record.avro meta.field meta.field.base.avro meta.decimal.length constant.numeric.avro
+#                ^^ meta.record.avro meta.field meta.field.base.avro meta.decimal.length
+#                  ^ meta.record.avro meta.field meta.field.base.avro meta.decimal.length constant.numeric.avro
+^     decimal(0x9, 2) a;
+#                   ^ meta.record.avro meta.field meta.field.base.avro
+#                    ^ meta.record.avro meta.field meta.field.base.avro
+#                     ^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+^     decimal(0x9, 2) a;
+#                      ^ meta.record.avro meta.field
+>     fixed b(0x10);
+# ^^^^ meta.record.avro
+#     ^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.logical.avro
+#          ^ meta.record.avro meta.field meta.field.base.avro
+^     fixed b(0x10);
+#           ^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#            ^ meta.record.avro meta.field meta.field.base.avro
+#             ^^^^ meta.record.avro meta.field meta.field.base.avro constant.numeric.avro
+^     fixed b(0x10);
+#                 ^ meta.record.avro meta.field meta.field.base.avro
+#                  ^ meta.record.avro meta.field
+>   }
+# ^^ meta.record.avro
+>
+>   // A return type in capitals is a type.
+#   ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>   MD5 hash(MD5 a);
+#   ^^^ entity.name.type
+#       ^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#           ^ meta.function
+^   MD5 hash(MD5 a);
+#            ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type entity.name.type
+#               ^ meta.function meta.function.parameters.avro meta.function.param
+#                ^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+^   MD5 hash(MD5 a);
+#                 ^ meta.function
+>   MD5? hash();
+#   ^^^ entity.name.type
+#        ^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#            ^ meta.function
+^   MD5? hash();
+#             ^ meta.function
+>   MD5.Key hash();
+#   ^^^^^^^ entity.name.type
+#           ^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#               ^ meta.function
+^   MD5.Key hash();
+#                ^ meta.function
+>   A_1 `error`();
+#   ^^^ entity.name.type
+#        ^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#             ^ meta.function meta.function.name.avro
+^   A_1 `error`();
+#              ^ meta.function
+#               ^ meta.function
+>   MD5 dashed-name();
+#   ^^^ entity.name.type
+#       ^^^^^^^^^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                  ^ meta.function
+^   MD5 dashed-name();
+#                   ^ meta.function
+>
+>   // Messages can have a return type with these names.
+#   ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>   schema get(int a);
+#   ^^^^^^ entity.name.type
+#          ^^^ meta.function meta.function.name.avro entity.name.function.avro
+#             ^ meta.function
+^   schema get(int a);
+#              ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+#                 ^ meta.function meta.function.parameters.avro meta.function.param
+#                  ^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+^   schema get(int a);
+#                   ^ meta.function
+>   namespace get(int a);
+#   ^^^^^^^^^ entity.name.type
+#             ^^^ meta.function meta.function.name.avro entity.name.function.avro
+#                ^ meta.function
+^   namespace get(int a);
+#                 ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+#                    ^ meta.function meta.function.parameters.avro meta.function.param
+#                     ^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+^   namespace get(int a);
+#                      ^ meta.function
+> }
