@@ -29,6 +29,8 @@ suite('accepts what Avro allows', () => {
     'an array with its own metadata': { type: 'array', items: 'int', name: 'a.b' },
     'a map with its own metadata': { type: 'map', values: 'int', name: 'my-map' },
     'an unknown logical type': { type: 'int', logicalType: 'unknown' },
+    'an empty namespace': { type: 'record', name: 'A', namespace: '', fields: [] },
+    'a namespace with several parts': { type: 'record', name: 'A', namespace: 'org.example.a_1', fields: [] },
   };
 
   for (const [name, schema] of Object.entries(allowed)) {
@@ -46,6 +48,7 @@ suite('rejects mistakes', () => {
     'a field without a type': { type: 'record', name: 'A', fields: [{ name: 'a' }] },
     'a field name with a dot': { type: 'record', name: 'A', fields: [{ name: 'a.b', type: 'int' }] },
     'a record name with a dash': { type: 'record', name: 'A-B', fields: [] },
+    'a namespace that ends with a dot': { type: 'record', name: 'A', namespace: 'org.example.', fields: [] },
     'a record name that ends with a dot': { type: 'record', name: 'org.example.', fields: [] },
     'an enum symbol with a dot': { type: 'enum', name: 'A', symbols: ['a.b'] },
     'an alias that is not a string': { type: 'record', name: 'A', fields: [], aliases: [1] },
@@ -62,6 +65,13 @@ suite('rejects mistakes', () => {
       assert.equal(validate(schema), false);
     });
   }
+});
+
+test('rejects a long invalid namespace quickly', () => {
+  const namespace = 'a'.repeat(30) + '-';
+  const start = performance.now();
+  assert.equal(validate({ type: 'record', name: 'A', namespace, fields: [] }), false);
+  assert(performance.now() - start < 1000);
 });
 
 function readJson(file: string) {
