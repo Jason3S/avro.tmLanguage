@@ -21,10 +21,10 @@ npm install avro.tmlanguage
 
 The package contains two files:
 
-| File                         | Purpose                                                                                                        |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `avro.tmLanguage.json`       | TextMate grammar for Avro IDL, `.avdl`. The scope name is `source.avro`.                                       |
-| `avro-avsc-json-schema.json` | [JSON Schema](https://json-schema.org/) for Avro schema files, `.avsc`. It does not support logical types yet. |
+| File                         | Purpose                                                                                                                                  |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `avro.tmLanguage.json`       | TextMate grammar for Avro IDL, `.avdl`. The scope name is `source.avro`.                                                                 |
+| `avro-avsc-json-schema.json` | [JSON Schema](https://json-schema.org/) for Avro schema files, `.avsc`. It rejects some valid schemas, such as those with logical types. |
 
 ## Example: Shiki
 
