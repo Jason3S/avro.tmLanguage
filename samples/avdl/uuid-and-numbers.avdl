@@ -1,0 +1,26 @@
+protocol UuidAndNumbers {
+  record Uuids {
+    uuid id;
+    uuid uuid; // the field name is not a type
+    uuid @order("ignore") ignored;
+    uuid id = "123e4567-e89b-12d3-a456-426614174000";
+    uuidV4 userType; // a user-defined type that starts with uuid
+    uuid_t userType;
+    myuuid userType;
+    `uuid` userType; // an escaped name is a user-defined type
+    uuid.Key userType; // a type in the namespace uuid
+  }
+
+  record Numbers {
+    int positive = 1;
+    int negative = -1;
+    int negative=-1;
+    double negative = -12.5;
+    array<int> list = [-1, 2, -3];
+    map<int> object = {"a": -1};
+    int notPartOfNumber = - 1;
+    int notPartOfNumber = -A;
+  }
+
+  int add(uuid id, int negative = -1, int positive = 5);
+}

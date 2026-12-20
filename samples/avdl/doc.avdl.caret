@@ -365,8 +365,8 @@ grammar: source.avro
 #                  ^ meta.error.avro meta.field meta.field.base.avro
 #                   ^ meta.error.avro meta.field meta.field.base.avro meta.default.avro
 ^   int result_code = -1;
-#                    ^^ meta.error.avro meta.field meta.field.base.avro meta.default.avro
-#                      ^ meta.error.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                    ^ meta.error.avro meta.field meta.field.base.avro meta.default.avro
+#                     ^^ meta.error.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
 #                       ^ meta.error.avro meta.field
 > }
 >
@@ -1363,10 +1363,10 @@ grammar: source.avro
 #                         ^ meta.error.avro meta.field
 >   uuid fieldName;
 # ^^ meta.error.avro
-#   ^^^^ meta.error.avro meta.field meta.field.user.avro entity.name.type.avro
-#       ^ meta.error.avro meta.field meta.field.user.avro
+#   ^^^^ meta.error.avro meta.field meta.field.base.avro support.type.logical.avro
+#       ^ meta.error.avro meta.field meta.field.base.avro
 ^   uuid fieldName;
-#        ^^^^^^^^^ meta.error.avro meta.field meta.field.user.avro variable.name.avro
+#        ^^^^^^^^^ meta.error.avro meta.field meta.field.base.avro variable.name.avro
 #                 ^ meta.error.avro meta.field
 >   string fieldName;
 # ^^ meta.error.avro

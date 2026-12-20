@@ -62,8 +62,8 @@ grammar: source.avro
 #                   ^ meta.record.avro meta.field meta.field.base.avro
 #                    ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
 ^     long timestamp = -1;
-#                     ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
-#                       ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                     ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                      ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
 #                        ^ meta.record.avro meta.field
 >     string text = "";
 # ^^^^ meta.record.avro
@@ -94,8 +94,8 @@ grammar: source.avro
 #                   ^ meta.record.avro meta.field meta.field.base.avro
 #                    ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
 ^     long timestamp = -1;
-#                     ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
-#                       ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
+#                     ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                      ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.numeric.avro
 #                        ^ meta.record.avro meta.field
 >     Ping ping;
 # ^^^^ meta.record.avro
