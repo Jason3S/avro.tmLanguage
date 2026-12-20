@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://www.conventionalcommits.org) for commit guidelines.
 
+## [1.2.1](https://github.com/Jason3S/avro.tmLanguage/compare/v1.2.0...v1.2.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* highlight uuid fields and negative numbers correctly ([#10](https://github.com/Jason3S/avro.tmLanguage/issues/10)) ([1022f33](https://github.com/Jason3S/avro.tmLanguage/commit/1022f333121f0ab01193402cfcdf56324fd23d10))
+
 ## [1.2.0](https://github.com/Jason3S/avro.tmLanguage/compare/v1.1.1...v1.2.0) (2021-06-16)
 
 
