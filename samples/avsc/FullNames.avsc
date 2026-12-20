@@ -1,0 +1,10 @@
+{
+    "type": "record",
+    "name": "org.example.FullNames",
+    "aliases": ["org.example.old.FullNames", "OldFullNames"],
+    "fields": [
+        { "name": "kind", "type": { "type": "enum", "name": "org.example.Kind", "symbols": ["A", "B"], "default": "A" } },
+        { "name": "hash", "type": { "type": "fixed", "name": "org.example.MD5", "size": 16 } },
+        { "name": "previousHash", "type": ["null", "org.example.MD5"], "default": null }
+    ]
+}
