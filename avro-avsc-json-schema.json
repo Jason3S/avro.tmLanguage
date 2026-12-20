@@ -15,6 +15,7 @@
             "description": "Allowed Avro types",
             "oneOf": [
                 { "$ref": "#/definitions/primitiveType" },
+                { "$ref": "#/definitions/avroPrimitive" },
                 { "$ref": "#/definitions/customTypeReference" },
                 { "$ref": "#/definitions/avroRecord" },
                 { "$ref": "#/definitions/avroEnum" },
@@ -43,8 +44,17 @@
             "title": "Custom Type",
             "description": "Reference to a ComplexType",
             "not": { "$ref": "#/definitions/primitiveType" },
-            "type": "string",
-            "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$"
+            "allOf": [{ "$ref": "#/definitions/fullName" }]
+        },
+        "avroPrimitive": {
+            "title": "Primitive",
+            "description": "A primitive type written as an object, such as a logical type",
+            "type": "object",
+            "properties": {
+                "type": { "$ref": "#/definitions/primitiveType" },
+                "logicalType": { "$ref": "#/definitions/logicalType" }
+            },
+            "required": ["type"]
         },
         "avroUnion": {
             "title": "Union",
@@ -63,20 +73,20 @@
                 "doc": { "type": "string" },
                 "default": { },
                 "order": { "enum": ["ascending", "descending", "ignore"] },
-                "aliases": { "type": "array", "items": { "$ref": "#/definitions/name" } }
+                "aliases": { "$ref": "#/definitions/aliases" }
             },
             "required": ["name", "type"]
         },
         "avroRecord": {
             "title": "Record",
-            "description": "A Record",
+            "description": "A Record, or an Error with the same attributes",
             "type": "object",
             "properties": {
-                "type": {"type":"string", "enum": ["record"]},
-                "name": { "$ref": "#/definitions/name" },
+                "type": {"type":"string", "enum": ["record", "error"]},
+                "name": { "$ref": "#/definitions/fullName" },
                 "namespace": { "$ref": "#/definitions/namespace" },
                 "doc": { "type": "string" },
-                "aliases": { "type": "array", "items": { "$ref": "#/definitions/name" } },
+                "aliases": { "$ref": "#/definitions/aliases" },
                 "fields": { "type": "array", "items": { "$ref": "#/definitions/avroField" } }
             },
             "required": ["type", "name", "fields"]
@@ -87,10 +97,10 @@
             "type": "object",
             "properties": {
                 "type": {"type":"string", "enum": ["enum"]},
-                "name": { "$ref": "#/definitions/name" },
+                "name": { "$ref": "#/definitions/fullName" },
                 "namespace": { "$ref": "#/definitions/namespace" },
                 "doc": { "type": "string" },
-                "aliases": { "type": "array", "items": { "$ref": "#/definitions/name" } },
+                "aliases": { "$ref": "#/definitions/aliases" },
                 "symbols": { "type": "array", "items": { "$ref": "#/definitions/name" } }
             },
             "required": ["type", "name", "symbols"]
@@ -104,7 +114,7 @@
                 "name": { "$ref": "#/definitions/name" },
                 "namespace": { "$ref": "#/definitions/namespace" },
                 "doc": { "type": "string" },
-                "aliases": { "type": "array", "items": { "$ref": "#/definitions/name" } },
+                "aliases": { "$ref": "#/definitions/aliases" },
                 "items": { "$ref": "#/definitions/avroSchema" }
             },
             "required": ["type", "items"]
@@ -118,7 +128,7 @@
                 "name": { "$ref": "#/definitions/name" },
                 "namespace": { "$ref": "#/definitions/namespace" },
                 "doc": { "type": "string" },
-                "aliases": { "type": "array", "items": { "$ref": "#/definitions/name" } },
+                "aliases": { "$ref": "#/definitions/aliases" },
                 "values": { "$ref": "#/definitions/avroSchema" }
             },
             "required": ["type", "values"]
@@ -129,17 +139,32 @@
             "type": "object",
             "properties": {
                 "type": {"type":"string", "enum": ["fixed"]},
-                "name": { "$ref": "#/definitions/name" },
+                "name": { "$ref": "#/definitions/fullName" },
                 "namespace": { "$ref": "#/definitions/namespace" },
                 "doc": { "type": "string" },
-                "aliases": { "type": "array", "items": { "$ref": "#/definitions/name" } },
-                "size": {"type":"number"}
+                "aliases": { "$ref": "#/definitions/aliases" },
+                "size": {"type":"number"},
+                "logicalType": { "$ref": "#/definitions/logicalType" }
             },
             "required": ["type", "name", "size"]
         },
         "name": {
             "type": "string",
             "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "fullName": {
+            "description": "A name, with or without its namespace",
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$"
+        },
+        "aliases": {
+            "description": "Other names for this type or field. Avro accepts any string.",
+            "type": "array",
+            "items": { "type": "string" }
+        },
+        "logicalType": {
+            "description": "The logical type, such as date. Avro ignores a logical type it does not know.",
+            "type": "string"
         },
         "namespace": {
             "type": "string",
