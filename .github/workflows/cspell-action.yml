@@ -1,0 +1,27 @@
+name: '🔤 Spell Check'
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cspell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: streetsidesoftware/cspell-action@v10
+        with:
+          files: '**'
+          incremental_files_only: false
+          check_dot_files: true

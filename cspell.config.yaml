@@ -1,0 +1,15 @@
+version: '0.2'
+language: en
+useGitignore: true
+dictionaryDefinitions:
+  - name: avro
+    path: ./.cspell/avro.txt
+    addWords: true
+dictionaries:
+  - avro
+ignorePaths:
+  - .gitignore
+  - CHANGELOG.md
+  - package-lock.json
+  - '*.caret'
+  - 'samples/**/*.{avdl,avpr,avsc}' # Test data with made-up words

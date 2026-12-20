@@ -1,0 +1,13 @@
+# Avro file extensions
+avdl
+avpr
+
+# Avro IDL terms
+fixeds
+oneway
+
+# Example name from the Avro documentation
+mynamespace
+
+# TextMate scope name
+enummember
