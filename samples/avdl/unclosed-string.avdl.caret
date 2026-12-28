@@ -70,6 +70,84 @@ grammar: source.avro
 >   }
 # ^^ meta.record.avro
 >
+>   record Annotations {
+#   ^^^^^^ keyword.struct.record.avro
+#          ^^^^^^^^^^^ entity.name.type.avro
+>     @doc("abc) string first;
+# ^^^^ meta.record.avro
+#     ^ meta.record.avro meta.field
+#      ^^^ meta.record.avro meta.field meta.field.user.avro entity.name.type.avro
+^     @doc("abc) string first;
+#         ^^ meta.record.avro meta.field meta.field.user.avro
+#           ^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#              ^^ meta.record.avro meta.field meta.field.user.avro
+^     @doc("abc) string first;
+#                ^^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+#                      ^ meta.record.avro meta.field meta.field.user.avro
+#                       ^^^^^ meta.record.avro meta.field meta.field.user.avro variable.name.avro
+^     @doc("abc) string first;
+#                            ^ meta.record.avro meta.field
+>     string second;
+# ^^^^ meta.record.avro
+#     ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#           ^ meta.record.avro meta.field meta.field.base.avro
+^     string second;
+#            ^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                  ^ meta.record.avro meta.field
+>     union { null, @logicalType("abc) long } third = null;
+# ^^^^ meta.record.avro
+#     ^^^^^ meta.record.avro meta.field meta.field.base.avro keyword.struct.union.avro
+#          ^^ meta.record.avro meta.field meta.field.base.avro
+^     union { null, @logicalType("abc) long } third = null;
+#            ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#             ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#                 ^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+^     union { null, @logicalType("abc) long } third = null;
+#                    ^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro entity.name.type
+#                               ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                                 ^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro entity.name.type
+^     union { null, @logicalType("abc) long } third = null;
+#                                    ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                                      ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#                                          ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+^     union { null, @logicalType("abc) long } third = null;
+#                                           ^ meta.record.avro meta.field meta.field.base.avro
+#                                            ^ meta.record.avro meta.field meta.field.base.avro
+#                                             ^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+^     union { null, @logicalType("abc) long } third = null;
+#                                                  ^ meta.record.avro meta.field meta.field.base.avro
+#                                                   ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                                    ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     union { null, @logicalType("abc) long } third = null;
+#                                                     ^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.language.avro
+#                                                         ^ meta.record.avro meta.field
+>     string fourth;
+# ^^^^ meta.record.avro
+#     ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#           ^ meta.record.avro meta.field meta.field.base.avro
+^     string fourth;
+#            ^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                  ^ meta.record.avro meta.field
+>   }
+# ^^ meta.record.avro
+>
+>   void log(@doc("abc) int first, int second);
+#   ^^^^ support.type.primitive.avro
+#        ^^^ meta.function meta.function.name.avro entity.name.function.avro
+#           ^ meta.function
+^   void log(@doc("abc) int first, int second);
+#            ^ meta.function meta.function.parameters.avro meta.function.param
+#             ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type entity.name.type
+#                ^^ meta.function meta.function.parameters.avro meta.function.param
+^   void log(@doc("abc) int first, int second);
+#                  ^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#                     ^ meta.function
+#                       ^^^ support.type.primitive.avro
+^   void log(@doc("abc) int first, int second);
+#                           ^^^^^ entity.name.type
+#                                  ^^^ support.type.primitive.avro
+#                                      ^^^^^^ entity.name.type
+>
 >   record Other {
 #   ^^^^^^ keyword.struct.record.avro
 #          ^^^^^ entity.name.type.avro
