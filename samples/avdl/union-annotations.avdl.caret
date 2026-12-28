@@ -1,0 +1,202 @@
+---
+source: union-annotations.avdl
+grammar: source.avro
+---
+> // Annotations inside a union.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> protocol UnionAnnotations {
+# ^^^^^^^^ keyword.struct.avro
+#          ^^^^^^^^^^^^^^^^ entity.name.type.avro
+>   record Event {
+#   ^^^^^^ keyword.struct.record.avro
+#          ^^^^^ entity.name.type.avro
+>     union { null, @logicalType("timestamp-micros") long } createdAt = null;
+# ^^^^ meta.record.avro
+#     ^^^^^ meta.record.avro meta.field meta.field.base.avro keyword.struct.union.avro
+#          ^^ meta.record.avro meta.field meta.field.base.avro
+^     union { null, @logicalType("timestamp-micros") long } createdAt = null;
+#            ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#             ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#                 ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+^     union { null, @logicalType("timestamp-micros") long } createdAt = null;
+#                   ^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.name.avro entity.name.tag.avro
+#                               ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator
+#                                ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^     union { null, @logicalType("timestamp-micros") long } createdAt = null;
+#                                 ^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                                 ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                                  ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator
+^     union { null, @logicalType("timestamp-micros") long } createdAt = null;
+#                                                   ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                                                    ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#                                                        ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+^     union { null, @logicalType("timestamp-micros") long } createdAt = null;
+#                                                         ^ meta.record.avro meta.field meta.field.base.avro
+#                                                          ^ meta.record.avro meta.field meta.field.base.avro
+#                                                           ^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+^     union { null, @logicalType("timestamp-micros") long } createdAt = null;
+#                                                                    ^ meta.record.avro meta.field meta.field.base.avro
+#                                                                     ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                                                                      ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     union { null, @logicalType("timestamp-micros") long } createdAt = null;
+#                                                                       ^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro constant.language.avro
+#                                                                           ^ meta.record.avro meta.field
+>     union { @logicalType("timestamp-micros") long, null } updatedAt;
+# ^^^^ meta.record.avro
+#     ^^^^^ meta.record.avro meta.field meta.field.base.avro keyword.struct.union.avro
+#          ^^ meta.record.avro meta.field meta.field.base.avro
+^     union { @logicalType("timestamp-micros") long, null } updatedAt;
+#            ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#             ^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.name.avro entity.name.tag.avro
+#                         ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator
+^     union { @logicalType("timestamp-micros") long, null } updatedAt;
+#                          ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                           ^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                           ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^     union { @logicalType("timestamp-micros") long, null } updatedAt;
+#                                            ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator
+#                                             ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                                              ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+^     union { @logicalType("timestamp-micros") long, null } updatedAt;
+#                                                  ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                                                    ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#                                                        ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+^     union { @logicalType("timestamp-micros") long, null } updatedAt;
+#                                                         ^ meta.record.avro meta.field meta.field.base.avro
+#                                                          ^ meta.record.avro meta.field meta.field.base.avro
+#                                                           ^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+^     union { @logicalType("timestamp-micros") long, null } updatedAt;
+#                                                                    ^ meta.record.avro meta.field
+>     union { null, @meta({"unit": "ms", "tags": ["a", "b"]}) long, string } duration;
+# ^^^^ meta.record.avro
+#     ^^^^^ meta.record.avro meta.field meta.field.base.avro keyword.struct.union.avro
+#          ^^ meta.record.avro meta.field meta.field.base.avro
+^     union { null, @meta({"unit": "ms", "tags": ["a", "b"]}) long, string } duration;
+#            ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#             ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#                 ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+^     union { null, @meta({"unit": "ms", "tags": ["a", "b"]}) long, string } duration;
+#                   ^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.name.avro entity.name.tag.avro
+#                        ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator
+#                         ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro
+^     union { null, @meta({"unit": "ms", "tags": ["a", "b"]}) long, string } duration;
+#                          ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                           ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                               ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^     union { null, @meta({"unit": "ms", "tags": ["a", "b"]}) long, string } duration;
+#                                ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro
+#                                  ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                   ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^     union { null, @meta({"unit": "ms", "tags": ["a", "b"]}) long, string } duration;
+#                                     ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                      ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro
+#                                        ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^     union { null, @meta({"unit": "ms", "tags": ["a", "b"]}) long, string } duration;
+#                                         ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                             ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                              ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro
+^     union { null, @meta({"unit": "ms", "tags": ["a", "b"]}) long, string } duration;
+#                                                ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro
+#                                                 ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                                  ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^     union { null, @meta({"unit": "ms", "tags": ["a", "b"]}) long, string } duration;
+#                                                   ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                                    ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro
+#                                                      ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^     union { null, @meta({"unit": "ms", "tags": ["a", "b"]}) long, string } duration;
+#                                                       ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                                        ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                                         ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro
+^     union { null, @meta({"unit": "ms", "tags": ["a", "b"]}) long, string } duration;
+#                                                          ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator meta.decorator.avro
+#                                                           ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.decorator
+#                                                            ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+^     union { null, @meta({"unit": "ms", "tags": ["a", "b"]}) long, string } duration;
+#                                                             ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#                                                                 ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                                                                   ^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+^     union { null, @meta({"unit": "ms", "tags": ["a", "b"]}) long, string } duration;
+#                                                                         ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                                                                          ^ meta.record.avro meta.field meta.field.base.avro
+#                                                                           ^ meta.record.avro meta.field meta.field.base.avro
+^     union { null, @meta({"unit": "ms", "tags": ["a", "b"]}) long, string } duration;
+#                                                                            ^^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                                                                                    ^ meta.record.avro meta.field
+>     union { null, array<@logicalType("timestamp-micros") long> } history;
+# ^^^^ meta.record.avro
+#     ^^^^^ meta.record.avro meta.field meta.field.base.avro keyword.struct.union.avro
+#          ^^ meta.record.avro meta.field meta.field.base.avro
+^     union { null, array<@logicalType("timestamp-micros") long> } history;
+#            ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#             ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro support.type.primitive.avro
+#                 ^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+^     union { null, array<@logicalType("timestamp-micros") long> } history;
+#                   ^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro storage.type.collection.avro
+#                        ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                         ^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.type.collection.avro meta.decorator meta.decorator.name.avro entity.name.tag.avro
+^     union { null, array<@logicalType("timestamp-micros") long> } history;
+#                                     ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.type.collection.avro meta.decorator
+#                                      ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.type.collection.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                       ^^^^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.type.collection.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^     union { null, array<@logicalType("timestamp-micros") long> } history;
+#                                                       ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.type.collection.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                                        ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.type.collection.avro meta.decorator
+#                                                         ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.type.collection.avro
+^     union { null, array<@logicalType("timestamp-micros") long> } history;
+#                                                          ^^^^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro meta.type.collection.avro support.type.primitive.avro
+#                                                              ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+#                                                               ^ meta.record.avro meta.field meta.field.base.avro meta.type.union.avro
+^     union { null, array<@logicalType("timestamp-micros") long> } history;
+#                                                                ^ meta.record.avro meta.field meta.field.base.avro
+#                                                                 ^ meta.record.avro meta.field meta.field.base.avro
+#                                                                  ^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+^     union { null, array<@logicalType("timestamp-micros") long> } history;
+#                                                                         ^ meta.record.avro meta.field
+>     string name;
+# ^^^^ meta.record.avro
+#     ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#           ^ meta.record.avro meta.field meta.field.base.avro
+^     string name;
+#            ^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                ^ meta.record.avro meta.field
+>   }
+# ^^ meta.record.avro
+>
+>   void log(union { null, @logicalType("timestamp-micros") long } time, int count);
+#   ^^^^ support.type.primitive.avro
+#        ^^^ meta.function meta.function.name.avro entity.name.function.avro
+#           ^ meta.function
+^   void log(union { null, @logicalType("timestamp-micros") long } time, int count);
+#            ^^^^^ meta.function meta.function.parameters.avro meta.function.param keyword.struct.union.avro
+#                 ^^ meta.function meta.function.parameters.avro meta.function.param
+#                   ^ meta.function meta.function.parameters.avro meta.function.param meta.type.union.avro
+^   void log(union { null, @logicalType("timestamp-micros") long } time, int count);
+#                    ^^^^ meta.function meta.function.parameters.avro meta.function.param meta.type.union.avro support.type.primitive.avro
+#                        ^^ meta.function meta.function.parameters.avro meta.function.param meta.type.union.avro
+#                          ^^^^^^^^^^^^ meta.function meta.function.parameters.avro meta.function.param meta.type.union.avro meta.decorator meta.decorator.name.avro entity.name.tag.avro
+^   void log(union { null, @logicalType("timestamp-micros") long } time, int count);
+#                                      ^ meta.function meta.function.parameters.avro meta.function.param meta.type.union.avro meta.decorator
+#                                       ^ meta.function meta.function.parameters.avro meta.function.param meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                        ^^^^^^^^^^^^^^^^ meta.function meta.function.parameters.avro meta.function.param meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+^   void log(union { null, @logicalType("timestamp-micros") long } time, int count);
+#                                                        ^ meta.function meta.function.parameters.avro meta.function.param meta.type.union.avro meta.decorator meta.decorator.avro string.quoted.double.avro
+#                                                         ^ meta.function meta.function.parameters.avro meta.function.param meta.type.union.avro meta.decorator
+#                                                          ^ meta.function meta.function.parameters.avro meta.function.param meta.type.union.avro
+^   void log(union { null, @logicalType("timestamp-micros") long } time, int count);
+#                                                           ^^^^ meta.function meta.function.parameters.avro meta.function.param meta.type.union.avro support.type.primitive.avro
+#                                                               ^ meta.function meta.function.parameters.avro meta.function.param meta.type.union.avro
+#                                                                ^ meta.function meta.function.parameters.avro meta.function.param
+^   void log(union { null, @logicalType("timestamp-micros") long } time, int count);
+#                                                                 ^ meta.function meta.function.parameters.avro meta.function.param
+#                                                                  ^^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#                                                                      ^ meta.function meta.function.parameters.avro meta.function.param
+^   void log(union { null, @logicalType("timestamp-micros") long } time, int count);
+#                                                                       ^ meta.function meta.function.parameters.avro meta.function.param
+#                                                                        ^^^ meta.function meta.function.parameters.avro meta.function.param meta.function.param.type support.type.primitive.avro
+#                                                                           ^ meta.function meta.function.parameters.avro meta.function.param
+^   void log(union { null, @logicalType("timestamp-micros") long } time, int count);
+#                                                                            ^^^^^ meta.function meta.function.parameters.avro meta.function.param variable.name.avro
+#                                                                                 ^ meta.function
+> }

@@ -186,7 +186,7 @@
 		"strings": {
 			"name": "string.quoted.double.avro",
 			"begin": "\"",
-			"end": "\"",
+			"end": "\"|$",
 			"patterns": [
 				{
 					"name": "constant.character.escape.avro",
@@ -388,6 +388,7 @@
 					"contentName": "meta.type.union.avro",
 					"patterns": [
 						{"include": "#comments"},
+						{"include": "#decorators"},
 						{"include": "#types"},
 						{"include": "#declared_type"}
 					]

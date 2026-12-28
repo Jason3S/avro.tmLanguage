@@ -1,0 +1,13 @@
+// Annotations inside a union.
+
+protocol UnionAnnotations {
+  record Event {
+    union { null, @logicalType("timestamp-micros") long } createdAt = null;
+    union { @logicalType("timestamp-micros") long, null } updatedAt;
+    union { null, @meta({"unit": "ms", "tags": ["a", "b"]}) long, string } duration;
+    union { null, array<@logicalType("timestamp-micros") long> } history;
+    string name;
+  }
+
+  void log(union { null, @logicalType("timestamp-micros") long } time, int count);
+}

@@ -1,0 +1,16 @@
+// This file is not valid Avro IDL. It has the strings that are left unclosed while someone types.
+
+protocol UnclosedString {
+  record User {
+    string name = "abc
+    int age;
+    string escaped = "a \" b";
+    string city = "abc;
+    int count;
+    long total;
+  }
+
+  record Other {
+    string name = "x";
+  }
+}

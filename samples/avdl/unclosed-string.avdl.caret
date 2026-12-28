@@ -1,0 +1,93 @@
+---
+source: unclosed-string.avdl
+grammar: source.avro
+---
+> // This file is not valid Avro IDL. It has the strings that are left unclosed while someone types.
+# ^^ comment.line.double-slash.avro punctuation.definition.comment.avro
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-slash.avro
+>
+> protocol UnclosedString {
+# ^^^^^^^^ keyword.struct.avro
+#          ^^^^^^^^^^^^^^ entity.name.type.avro
+>   record User {
+#   ^^^^^^ keyword.struct.record.avro
+#          ^^^^ entity.name.type.avro
+>     string name = "abc
+# ^^^^ meta.record.avro
+#     ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#           ^ meta.record.avro meta.field meta.field.base.avro
+^     string name = "abc
+#            ^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                ^ meta.record.avro meta.field meta.field.base.avro
+#                 ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     string name = "abc
+#                  ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                   ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+#                    ^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+>     int age;
+# ^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#            ^ meta.record.avro meta.field
+>     string escaped = "a \" b";
+# ^^^^ meta.record.avro
+#     ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#           ^ meta.record.avro meta.field meta.field.base.avro
+^     string escaped = "a \" b";
+#            ^^^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                   ^ meta.record.avro meta.field meta.field.base.avro
+#                    ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     string escaped = "a \" b";
+#                     ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                      ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+#                       ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+^     string escaped = "a \" b";
+#                         ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro constant.character.escape.avro
+#                           ^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+#                             ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+^     string escaped = "a \" b";
+#                              ^ meta.record.avro meta.field
+>     string city = "abc;
+# ^^^^ meta.record.avro
+#     ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#           ^ meta.record.avro meta.field meta.field.base.avro
+^     string city = "abc;
+#            ^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                ^ meta.record.avro meta.field meta.field.base.avro
+#                 ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     string city = "abc;
+#                  ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                   ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+#                    ^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+>     int count;
+# ^^^^^^^^^^^^^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#              ^ meta.record.avro meta.field
+>     long total;
+# ^^^^ meta.record.avro
+#     ^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#         ^ meta.record.avro meta.field meta.field.base.avro
+^     long total;
+#          ^^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#               ^ meta.record.avro meta.field
+>   }
+# ^^ meta.record.avro
+>
+>   record Other {
+#   ^^^^^^ keyword.struct.record.avro
+#          ^^^^^ entity.name.type.avro
+>     string name = "x";
+# ^^^^ meta.record.avro
+#     ^^^^^^ meta.record.avro meta.field meta.field.base.avro support.type.primitive.avro
+#           ^ meta.record.avro meta.field meta.field.base.avro
+^     string name = "x";
+#            ^^^^ meta.record.avro meta.field meta.field.base.avro variable.name.avro
+#                ^ meta.record.avro meta.field meta.field.base.avro
+#                 ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+^     string name = "x";
+#                  ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro
+#                   ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+#                    ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+^     string name = "x";
+#                     ^ meta.record.avro meta.field meta.field.base.avro meta.default.avro string.quoted.double.avro
+#                      ^ meta.record.avro meta.field
+>   }
+# ^^ meta.record.avro
+> }
